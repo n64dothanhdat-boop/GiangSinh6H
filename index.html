@@ -7,12 +7,8 @@
   <style>
     :root {
       --red-main: #d9232e;
-      --red-dark: #8f0f18;
-      --gold-light: #ffe57f;
       --gold-main: #f7b731;
-      --gold-dark: #b57500;
       --green-dark: #0a331d;
-      --green-main: #146b3a;
       --font-main: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -727,46 +723,16 @@
     .score-badge.zero { background: rgba(255, 255, 255, 0.1); color: #bbb; }
     .score-badge.positive { background: linear-gradient(180deg, #ffe57f 0%, #f7b731 100%); color: #3b1c00; }
 
-    .sound-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .sound-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: rgba(0, 0, 0, 0.35);
-      padding: 11px 14px;
+      padding: 14px 16px;
       border-radius: 12px;
       border: 1px solid rgba(247, 183, 49, 0.35);
       gap: 10px;
-    }
-
-    .ncs-input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .ncs-input-row input[type="text"] {
-      flex: 1;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1.5px solid rgba(247, 183, 49, 0.55);
-      border-radius: 10px;
-      padding: 9px 12px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      outline: none;
-      user-select: text;
-    }
-
-    input[type="range"] {
-      accent-color: #f7b731;
-      width: 120px;
-      cursor: pointer;
+      margin-bottom: 14px;
     }
 
     .toggle-switch {
@@ -835,7 +801,6 @@
   <div id="bgOverlay"></div>
   <canvas id="snowCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
-  <audio id="ncsAudio" loop preload="auto"></audio>
 
   <div id="app">
     <header>
@@ -843,7 +808,7 @@
         <img id="headerStar" class="brand-star" alt="Star" />
         <div class="brand-text">
           <h1>CHRISTMAS CLASS 6H</h1>
-          <p>GAME ÔNG GIÀ NOEL BỐC TÊN • NCS MUSIC</p>
+          <p>GAME ÔNG GIÀ NOEL BỐC TÊN</p>
         </div>
       </div>
 
@@ -953,62 +918,31 @@
     </div>
   </div>
 
-  <!-- SOUND MODAL -->
+  <!-- SOUND SETTINGS MODAL (SFX ONLY) -->
   <div id="soundModal" class="modal-backdrop">
-    <div class="modal-box" style="width:min(94vw, 520px);">
+    <div class="modal-box" style="width:min(92vw, 460px);">
       <div class="modal-header">
-        <div class="modal-title">CÀI ĐẶT ÂM THANH & NHẠC NCS</div>
+        <div class="modal-title">CÀI ĐẶT ÂM THANH</div>
         <button id="closeSoundBtn" class="close-btn">✕</button>
       </div>
 
-      <div class="sound-panel">
-        <div class="sound-row">
-          <div>
-            <div style="font-weight:800; color:#ffe57f;">Hiệu ứng âm thanh (SFX)</div>
-            <div style="font-size:0.8rem; color:#b7d9c4;">Bốc tên, đúng/sai, pháo giấy</div>
-          </div>
-          <div id="soundToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
+      <div class="sound-row">
+        <div>
+          <div style="font-weight:800; color:#ffe57f;">Hiệu ứng âm thanh (SFX)</div>
+          <div style="font-size:0.82rem; color:#b7d9c4;">Âm thanh bốc tên, đúng/sai, pháo giấy</div>
         </div>
+        <div id="soundToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
+      </div>
 
-        <div class="sound-row">
-          <div>
-            <div style="font-weight:800; color:#ffe57f;">Nhạc nền NCS</div>
-            <div style="font-size:0.8rem; color:#b7d9c4;">Tự động phát khi bắt đầu chơi</div>
-          </div>
-          <div id="musicToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
-        </div>
-
-        <div class="sound-row" style="flex-direction:column; align-items:stretch;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-weight:800; color:#ffe57f; font-size:0.9rem;">Âm lượng nhạc nền NCS</span>
-            <span id="musicVolLabel" style="font-weight:800; color:#fff; font-size:0.85rem;">65%</span>
-          </div>
-          <input id="musicVolumeSlider" type="range" min="0" max="100" value="65" style="width:100%; margin-top:6px;" />
-        </div>
-
-        <div class="sound-row" style="flex-direction:column; align-items:stretch;">
-          <div style="font-weight:800; color:#ffe57f; font-size:0.9rem;">
-            Nguồn nhạc trong thư mục <code>audio/</code> (tự động quét file .mp3)
-          </div>
-          <div class="ncs-input-row">
-            <input id="ncsUrlInput" type="text" placeholder="audio/ncs.mp3 hoặc link MP3 trực tiếp" />
-            <button id="btnApplyNcs" class="btn btn-gold" style="padding:8px 14px;">ÁP DỤNG</button>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-            <button id="btnUseSynthNcs" class="btn btn-dark" style="padding:7px 12px; font-size:0.78rem;">Dùng NCS EDM Synth nội bộ</button>
-          </div>
-        </div>
-
-        <div class="modal-actions" style="margin-top:4px;">
-          <button id="btnCloseSoundBottom" class="btn btn-gold">HOÀN TẤT</button>
-        </div>
+      <div class="modal-actions">
+        <button id="btnCloseSoundBottom" class="btn btn-gold">HOÀN TẤT</button>
       </div>
     </div>
   </div>
 
   <script>
     /* ==========================================================================
-       1. CẤU HÌNH TÀI NGUYÊN (TỰ ĐỘNG QUÉT image/ VÀ audio/)
+       1. CẤU HÌNH TÀI NGUYÊN ẢNH (TỰ ĐỘNG KHỚP THƯ MỤC image/ TRÊN GITHUB)
        ========================================================================== */
     const ASSETS = {
       background: "image/background.png",
@@ -1024,14 +958,8 @@
       trunk: "image/trunk.png"
     };
 
-    const MUSIC_CONFIG = {
-      localFile: "audio/ncs.mp3",
-      customUrl: "",
-      volume: 0.65
-    };
-
     /* ==========================================================================
-       2. DANH SÁCH 39 HỌC SINH LỚP 6H
+       2. DANH SÁCH CHÍNH XÁC 39 HỌC SINH LỚP 6H
        ========================================================================== */
     const STUDENTS = [
       "Trần Hà Anh",
@@ -1076,7 +1004,7 @@
     ];
 
     /* ==========================================================================
-       3. 55 CÂU HỎI GIÁNG SINH
+       3. 55 CÂU HỎI GIÁNG SINH LỚP 6
        ========================================================================== */
     const QUESTIONS = [
       { q: "Ông già Noel thường được gọi là gì trong tiếng Anh?", options: ["Santa Claus", "Father Time", "Easter Bunny", "Jack Frost"], answer: 0 },
@@ -1148,9 +1076,6 @@
       stats: {},
       isDrawing: false,
       soundEnabled: true,
-      musicEnabled: true,
-      musicVolume: 0.65,
-      ncsMode: "auto",
       audioCtx: null,
       processingAnswer: false,
       resolvedAssets: { ...ASSETS }
@@ -1194,19 +1119,11 @@
 
     const soundModal = document.getElementById("soundModal");
     const soundToggle = document.getElementById("soundToggle");
-    const musicToggle = document.getElementById("musicToggle");
-    const musicVolumeSlider = document.getElementById("musicVolumeSlider");
-    const musicVolLabel = document.getElementById("musicVolLabel");
-    const ncsUrlInput = document.getElementById("ncsUrlInput");
-    const btnApplyNcs = document.getElementById("btnApplyNcs");
-    const btnUseSynthNcs = document.getElementById("btnUseSynthNcs");
     const closeSoundBtn = document.getElementById("closeSoundBtn");
     const btnCloseSoundBottom = document.getElementById("btnCloseSoundBottom");
 
-    const ncsAudio = document.getElementById("ncsAudio");
-
     /* ==========================================================================
-       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ VÀ audio/ TRÊN GITHUB PAGES
+       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ TRÊN GITHUB
        ========================================================================== */
     async function autoDetectGitHubAssets() {
       const host = window.location.hostname;
@@ -1218,7 +1135,6 @@
       if (!owner || !repo) return;
 
       try {
-        // Quét thư mục ảnh: thử cả "image" và "images"
         let imgFiles = [];
         for (const folder of ["image", "images"]) {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
@@ -1232,11 +1148,9 @@
         }
 
         if (imgFiles.length > 0) {
-          // Tạo danh sách tên file
           const names = imgFiles.map(f => ({ name: f.name, url: f.download_url, lower: f.name.toLowerCase() }));
 
           const findMatch = (keywords, exclude = []) => {
-            // 1. Khớp theo từ khóa tên file
             for (const item of names) {
               if (exclude.some(ex => item.lower.includes(ex))) continue;
               if (keywords.some(k => item.lower.includes(k))) return item.url;
@@ -1262,7 +1176,6 @@
             if (matchMap[k]) state.resolvedAssets[k] = matchMap[k];
           });
 
-          // Fallback cho santa nếu chưa khớp: nếu có file chứa "santa" chưa gán
           if (!matchMap.santaWave) {
             const santaFiles = names.filter(n => n.lower.includes("santa") || n.lower.includes("onggia"));
             if (santaFiles.length >= 1) state.resolvedAssets.santaWave = santaFiles[0].url;
@@ -1270,9 +1183,7 @@
             if (santaFiles.length >= 3) state.resolvedAssets.santaRunSheet = santaFiles[2].url;
           }
 
-          // Fallback theo thứ tự nếu file đặt tên số (1.png, 2.png...) và chưa tìm thấy
-          if (!matchMap.background && imgFiles.length >= 10) {
-            // File rộng nhất thường là background
+          if (!matchMap.background && imgFiles.length >= 8) {
             let maxRatio = 0, bestUrl = null;
             await Promise.all(imgFiles.map(file => new Promise(resolve => {
               const im = new Image();
@@ -1287,23 +1198,8 @@
               im.onerror = resolve;
               im.src = file.download_url;
             })));
-            if (bestUrl && maxRatio > 1.35) {
+            if (bestUrl && maxRatio > 1.3) {
               state.resolvedAssets.background = bestUrl;
-            }
-          }
-        }
-
-        // Quét thư mục audio/
-        for (const folder of ["audio", "music", "sound"]) {
-          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
-          if (res.ok) {
-            const list = await res.json();
-            if (Array.isArray(list)) {
-              const audioFile = list.find(f => f.type === "file" && /\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name));
-              if (audioFile) {
-                MUSIC_CONFIG.localFile = audioFile.download_url;
-                break;
-              }
             }
           }
         }
@@ -1312,7 +1208,6 @@
       }
     }
 
-    // Nếu ảnh lỗi, thử tự động đổi đuôi .png <-> .jpg <-> .webp và image/ <-> images/
     function buildCandidateUrls(basePath) {
       const candidates = [basePath];
       const baseNoExt = basePath.replace(/\.(png|jpg|jpeg|webp)$/i, "");
@@ -1341,7 +1236,6 @@
         const url = candidates[idx++];
         const img = new Image();
         img.onload = () => {
-          // Tách nền trắng nếu cùng origin hoặc CORS cho phép
           cleanImageSrcFromElement(img, url, callback);
         };
         img.onerror = () => {
@@ -1411,18 +1305,15 @@
     async function initAssets() {
       await autoDetectGitHubAssets();
 
-      // Background
       const bgUrl = state.resolvedAssets.background;
       bgLayer.style.backgroundImage = `url("${bgUrl}")`;
 
-      // Thử nạp background nếu ảnh rộng khác tên
       cleanImageSrc(bgUrl, (cleanBg) => {
         if (cleanBg && cleanBg.startsWith("data:image")) {
           bgLayer.style.backgroundImage = `url("${cleanBg}")`;
         }
       });
 
-      // Tree & Star
       cleanImageSrc(state.resolvedAssets.tree, (cleanTree) => {
         treeImg.src = cleanTree;
       });
@@ -1431,13 +1322,11 @@
         topStarGlow.src = cleanStar;
       });
 
-      // Gift
       cleanImageSrc(state.resolvedAssets.gift, (cleanGift) => {
         revealGiftLeft.src = cleanGift;
         revealGiftRight.src = cleanGift;
       });
 
-      // Santa Wave
       cleanImageSrc(state.resolvedAssets.santaWave, (cleanSanta) => {
         santaSprite.style.backgroundImage = `url("${cleanSanta}")`;
         santaSprite.style.backgroundSize = "contain";
@@ -1510,7 +1399,7 @@
     }
 
     /* ==========================================================================
-       7. ÂM THANH SFX & NCS MUSIC
+       7. HIỆU ỨNG ÂM THANH NGẮN (SFX ONLY - KHÔNG NHẠC NỀN)
        ========================================================================== */
     function getAudioContext() {
       if (!state.audioCtx) {
@@ -1560,183 +1449,6 @@
       playTone(330, 0.22, "sawtooth", 0.12, 0);
       playTone(247, 0.32, "sawtooth", 0.12, 0.18);
     }
-
-    const ncsManager = {
-      usingExternalAudio: false,
-      synthTimer: null,
-      synthStep: 0,
-      synthBpm: 128,
-      activeSourceUrl: "",
-
-      init() {
-        try {
-          const savedUrl = localStorage.getItem("xmas6h_ncs_url");
-          const savedVol = localStorage.getItem("xmas6h_ncs_vol");
-          const savedMode = localStorage.getItem("xmas6h_ncs_mode");
-          if (savedUrl) {
-            MUSIC_CONFIG.customUrl = savedUrl;
-            ncsUrlInput.value = savedUrl;
-          } else {
-            ncsUrlInput.value = MUSIC_CONFIG.localFile;
-          }
-          if (savedVol !== null) {
-            MUSIC_CONFIG.volume = parseFloat(savedVol);
-            state.musicVolume = MUSIC_CONFIG.volume;
-          }
-          if (savedMode) state.ncsMode = savedMode;
-        } catch (e) {}
-
-        musicVolumeSlider.value = Math.round(state.musicVolume * 100);
-        musicVolLabel.textContent = `${Math.round(state.musicVolume * 100)}%`;
-        ncsAudio.volume = state.musicVolume;
-
-        ncsAudio.addEventListener("error", () => {
-          if (ncsManager.usingExternalAudio) {
-            ncsManager.usingExternalAudio = false;
-            ncsManager.startSynthNcs();
-          }
-        });
-
-        ncsAudio.addEventListener("canplaythrough", () => {
-          if (state.musicEnabled && ncsManager.usingExternalAudio) {
-            ncsAudio.volume = state.musicVolume;
-            ncsAudio.play().catch(() => {});
-          }
-        });
-      },
-
-      getTargetUrl() {
-        if (MUSIC_CONFIG.customUrl && MUSIC_CONFIG.customUrl.trim() !== "") {
-          return MUSIC_CONFIG.customUrl.trim();
-        }
-        return MUSIC_CONFIG.localFile;
-      },
-
-      ensurePlaying() {
-        if (!state.musicEnabled) return;
-        if (state.ncsMode === "synth") {
-          this.stopExternal();
-          this.startSynthNcs();
-          return;
-        }
-
-        const url = this.getTargetUrl();
-        if (this.activeSourceUrl !== url) {
-          this.activeSourceUrl = url;
-          ncsAudio.src = url;
-          ncsAudio.load();
-        }
-        ncsAudio.volume = state.musicVolume;
-
-        const playPromise = ncsAudio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise.then(() => {
-            this.usingExternalAudio = true;
-            this.stopSynthNcs();
-          }).catch(() => {
-            if (!this.usingExternalAudio) {
-              this.startSynthNcs();
-            }
-          });
-        }
-      },
-
-      stopExternal() {
-        ncsAudio.pause();
-        this.usingExternalAudio = false;
-      },
-
-      startSynthNcs() {
-        if (!state.musicEnabled) return;
-        const ctx = getAudioContext();
-        if (!ctx || this.synthTimer) return;
-
-        const bassNotes = [110.0, 87.31, 130.81, 98.0];
-        const leadPattern = [
-          440.0, 523.25, 659.25, 523.25,
-          349.23, 440.0, 523.25, 440.0,
-          523.25, 659.25, 783.99, 659.25,
-          392.0, 493.88, 587.33, 493.88
-        ];
-
-        this.synthStep = 0;
-        const stepTimeMs = (60 / this.synthBpm / 4) * 1000;
-
-        this.synthTimer = setInterval(() => {
-          if (!state.musicEnabled) return;
-          const c = getAudioContext();
-          if (!c) return;
-          const now = c.currentTime;
-          const step = this.synthStep % 16;
-          const bar = Math.floor(this.synthStep / 16) % 4;
-
-          if (step % 4 === 0) {
-            const bassFreq = bassNotes[bar];
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(bassFreq, now);
-            gain.gain.setValueAtTime(state.musicVolume * 0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            osc.connect(gain).connect(c.destination);
-            osc.start(now);
-            osc.stop(now + 0.24);
-          }
-
-          if (step % 4 === 0) {
-            const kick = c.createOscillator();
-            const kg = c.createGain();
-            kick.frequency.setValueAtTime(130, now);
-            kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
-            kg.gain.setValueAtTime(state.musicVolume * 0.25, now);
-            kg.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-            kick.connect(kg).connect(c.destination);
-            kick.start(now);
-            kick.stop(now + 0.12);
-          }
-
-          if (step % 2 === 0) {
-            const note = leadPattern[step];
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(note, now);
-            gain.gain.setValueAtTime(state.musicVolume * 0.13, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-            osc.connect(gain).connect(c.destination);
-            osc.start(now);
-            osc.stop(now + 0.18);
-          }
-
-          this.synthStep++;
-        }, stepTimeMs);
-      },
-
-      stopSynthNcs() {
-        if (this.synthTimer) {
-          clearInterval(this.synthTimer);
-          this.synthTimer = null;
-        }
-      },
-
-      setVolume(val) {
-        state.musicVolume = Math.max(0, Math.min(1, val));
-        MUSIC_CONFIG.volume = state.musicVolume;
-        ncsAudio.volume = state.musicVolume;
-        musicVolumeSlider.value = Math.round(state.musicVolume * 100);
-        musicVolLabel.textContent = `${Math.round(state.musicVolume * 100)}%`;
-        try { localStorage.setItem("xmas6h_ncs_vol", String(state.musicVolume)); } catch (e) {}
-      },
-
-      setCustomUrl(url) {
-        MUSIC_CONFIG.customUrl = url.trim();
-        try { localStorage.setItem("xmas6h_ncs_url", MUSIC_CONFIG.customUrl); } catch (e) {}
-        this.activeSourceUrl = "";
-        this.usingExternalAudio = false;
-        this.stopSynthNcs();
-        if (state.musicEnabled) this.ensurePlaying();
-      }
-    };
 
     /* ==========================================================================
        8. TUYẾT RƠI & PHÁO GIẤY
@@ -1999,7 +1711,6 @@
       if (state.isDrawing) return;
 
       getAudioContext();
-      ncsManager.ensurePlaying();
 
       if (state.remainingIndices.length === 0) {
         initGameState(true);
@@ -2271,52 +1982,18 @@
     btnCloseScoreBottom.addEventListener("click", () => { playClickSound(); scoreModal.classList.remove("show"); });
 
     /* ==========================================================================
-       15. CÀI ĐẶT ÂM THANH
+       15. CÀI ĐẶT ÂM THANH SFX
        ========================================================================== */
     function syncSoundUI() {
       soundToggle.classList.toggle("on", state.soundEnabled);
       soundToggle.setAttribute("aria-checked", String(state.soundEnabled));
-      musicToggle.classList.toggle("on", state.musicEnabled);
-      musicToggle.setAttribute("aria-checked", String(state.musicEnabled));
-      btnSound.textContent = `CÀI ĐẶT ÂM THANH (${state.musicEnabled ? "NCS ON" : "OFF"})`;
+      btnSound.textContent = `CÀI ĐẶT ÂM THANH: ${state.soundEnabled ? "BẬT" : "TẮT"}`;
     }
 
     soundToggle.addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
       syncSoundUI();
       if (state.soundEnabled) playClickSound();
-    });
-
-    musicToggle.addEventListener("click", () => {
-      state.musicEnabled = !state.musicEnabled;
-      syncSoundUI();
-      if (state.musicEnabled) {
-        getAudioContext();
-        ncsManager.ensurePlaying();
-      } else {
-        ncsManager.stopExternal();
-        ncsManager.stopSynthNcs();
-      }
-    });
-
-    musicVolumeSlider.addEventListener("input", (e) => {
-      ncsManager.setVolume(parseInt(e.target.value, 10) / 100);
-    });
-
-    btnApplyNcs.addEventListener("click", () => {
-      playClickSound();
-      state.ncsMode = "auto";
-      ncsManager.setCustomUrl(ncsUrlInput.value.trim());
-      showToast("Đã áp dụng nguồn nhạc NCS mới!");
-    });
-
-    btnUseSynthNcs.addEventListener("click", () => {
-      playClickSound();
-      state.ncsMode = "synth";
-      try { localStorage.setItem("xmas6h_ncs_mode", "synth"); } catch (e) {}
-      ncsManager.stopExternal();
-      ncsManager.startSynthNcs();
-      showToast("Đang phát nhạc nền NCS EDM Synth nội bộ!");
     });
 
     btnSound.addEventListener("click", () => {
@@ -2342,7 +2019,6 @@
 
       await initAssets();
       loadSnowflakeImg();
-      ncsManager.init();
       syncSoundUI();
     });
   </script>
