@@ -945,7 +945,7 @@
     </div>
   </div>
 
-  <!-- SOUND SETTINGS MODAL (LOCAL AUDIO + SFX) -->
+  <!-- SOUND SETTINGS MODAL -->
   <div id="soundModal" class="modal-backdrop">
     <div class="modal-box" style="width:min(94vw, 500px);">
       <div class="modal-header">
@@ -1011,7 +1011,6 @@
       trunk: "image/trunk.png"
     };
 
-    // Mặc định tìm file nhạc local trong thư mục audio/
     const LOCAL_AUDIO_CONFIG = {
       defaultFile: "audio/ncs.mp3",
       currentSrc: "audio/ncs.mp3",
@@ -1065,6 +1064,8 @@
 
     /* ==========================================================================
        3. 55 CÂU HỎI GIÁNG SINH LỚP 6
+       (Lưu đáp án đúng ở vị trí 0 trong dữ liệu gốc;
+        khi hiển thị sẽ được xáo trộn ngẫu nhiên A, B, C, D)
        ========================================================================== */
     const QUESTIONS = [
       { q: "Ông già Noel thường được gọi là gì trong tiếng Anh?", options: ["Santa Claus", "Father Time", "Easter Bunny", "Jack Frost"], answer: 0 },
@@ -1125,7 +1126,30 @@
     ];
 
     /* ==========================================================================
-       4. STATE
+       4. HÀM XÁO TRỘN ĐÁP ÁN A, B, C, D NGẪU NHIÊN (FISHER-YATES)
+       ========================================================================== */
+    function prepareShuffledQuestion(rawQuestion) {
+      const correctText = rawQuestion.options[rawQuestion.answer];
+      const shuffledOptions = [...rawQuestion.options];
+
+      // Xáo trộn ngẫu nhiên vị trí 4 đáp án
+      for (let i = shuffledOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+      }
+
+      // Tìm lại vị trí mới của đáp án đúng (0=A, 1=B, 2=C, 3=D)
+      const newAnswerIndex = shuffledOptions.indexOf(correctText);
+
+      return {
+        q: rawQuestion.q,
+        options: shuffledOptions,
+        answer: newAnswerIndex
+      };
+    }
+
+    /* ==========================================================================
+       5. STATE
        ========================================================================== */
     const state = {
       pickedIndices: [],
@@ -1191,7 +1215,7 @@
     const bgMusic = document.getElementById("bgMusic");
 
     /* ==========================================================================
-       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ VÀ audio/ TRÊN GITHUB
+       6. TỰ ĐỘNG QUÉT THƯ MỤC image/ VÀ audio/ TRÊN GITHUB
        ========================================================================== */
     async function autoDetectGitHubAssets() {
       const host = window.location.hostname;
@@ -1203,7 +1227,6 @@
       if (!owner || !repo) return;
 
       try {
-        // 1. Quét thư mục ảnh: image hoặc images
         let imgFiles = [];
         for (const folder of ["image", "images"]) {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
@@ -1273,7 +1296,6 @@
           }
         }
 
-        // 2. Quét thư mục audio/ để lấy file nhạc local đầu tiên
         for (const folder of ["audio", "Audio", "music"]) {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
           if (res.ok) {
@@ -1281,7 +1303,6 @@
             if (Array.isArray(list)) {
               const audioFile = list.find(f => f.type === "file" && /\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(f.name));
               if (audioFile) {
-                // Ưu tiên đường dẫn tương đối để phát mượt trên GitHub Pages
                 LOCAL_AUDIO_CONFIG.currentSrc = `${folder}/${encodeURIComponent(audioFile.name)}`;
                 break;
               }
@@ -1447,7 +1468,7 @@
     }
 
     /* ==========================================================================
-       6. 39 THẺ TÊN TRÊN CÂY THÔNG
+       7. 39 THẺ TÊN TRÊN CÂY THÔNG
        ========================================================================== */
     const TIER_LAYOUT = [
       [{ x: 50, y: 16.5 }],
@@ -1484,7 +1505,7 @@
     }
 
     /* ==========================================================================
-       7. ÂM THANH SFX & TRÌNH PHÁT NHẠC LOCAL AUDIO
+       8. ÂM THANH SFX & NHẠC LOCAL
        ========================================================================== */
     function getAudioContext() {
       if (!state.audioCtx) {
@@ -1535,20 +1556,13 @@
       playTone(247, 0.32, "sawtooth", 0.12, 0.18);
     }
 
-    /* --- Quản lý phát nhạc local từ thư mục audio/ --- */
     const localMusic = {
-      ready: false,
-
       init() {
         try {
           const savedVol = localStorage.getItem("xmas6h_local_vol");
           const savedUrl = localStorage.getItem("xmas6h_local_url");
-          if (savedVol !== null) {
-            LOCAL_AUDIO_CONFIG.volume = parseFloat(savedVol);
-          }
-          if (savedUrl && savedUrl.trim() !== "") {
-            LOCAL_AUDIO_CONFIG.currentSrc = savedUrl.trim();
-          }
+          if (savedVol !== null) LOCAL_AUDIO_CONFIG.volume = parseFloat(savedVol);
+          if (savedUrl && savedUrl.trim() !== "") LOCAL_AUDIO_CONFIG.currentSrc = savedUrl.trim();
         } catch (e) {}
 
         bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
@@ -1564,21 +1578,14 @@
         bgMusic.src = src;
         bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
         bgMusic.load();
-        this.ready = true;
       },
 
       play() {
         if (!state.musicEnabled) return;
-        if (!bgMusic.src) {
-          this.loadSource(LOCAL_AUDIO_CONFIG.currentSrc || LOCAL_AUDIO_CONFIG.defaultFile);
-        }
+        if (!bgMusic.src) this.loadSource(LOCAL_AUDIO_CONFIG.currentSrc || LOCAL_AUDIO_CONFIG.defaultFile);
         bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
         const p = bgMusic.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            // Trình duyệt chưa cho autoplay -> sẽ phát ngay khi người dùng bấm nút
-          });
-        }
+        if (p && typeof p.catch === "function") p.catch(() => {});
       },
 
       pause() {
@@ -1602,9 +1609,7 @@
       }
     };
 
-    // Xử lý khi file nhạc local không tìm thấy
     bgMusic.addEventListener("error", () => {
-      // Thử lần lượt các tên phổ biến trong thư mục audio/ nếu chưa khớp
       const fallbacks = ["audio/ncs.mp3", "audio/nhac.mp3", "audio/music.mp3", "audio/noel.mp3", "audio/song.mp3"];
       const current = LOCAL_AUDIO_CONFIG.currentSrc;
       const nextIdx = fallbacks.indexOf(current) + 1;
@@ -1615,7 +1620,7 @@
     });
 
     /* ==========================================================================
-       8. TUYẾT RƠI & PHÁO GIẤY
+       9. TUYẾT RƠI & PHÁO GIẤY
        ========================================================================== */
     const snowCanvas = document.getElementById("snowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
@@ -1754,7 +1759,7 @@
     }
 
     /* ==========================================================================
-       9. ÔNG GIÀ NOEL SPRITE
+       10. ÔNG GIÀ NOEL SPRITE
        ========================================================================== */
     let santaFrameTimer = null;
 
@@ -1805,7 +1810,7 @@
     }
 
     /* ==========================================================================
-       10. KHỞI TẠO LƯỢT CHƠI
+       11. KHỞI TẠO LƯỢT CHƠI
        ========================================================================== */
     function initGameState(resetScores = true) {
       state.pickedIndices = [];
@@ -1869,13 +1874,13 @@
     }
 
     /* ==========================================================================
-       11. BỐC TÊN
+       12. BỐC TÊN
        ========================================================================== */
     function startDrawProcess() {
       if (state.isDrawing) return;
 
       getAudioContext();
-      localMusic.play(); // Bắt đầu phát file nhạc local trong thư mục audio/
+      localMusic.play();
 
       if (state.remainingIndices.length === 0) {
         initGameState(true);
@@ -1994,7 +1999,7 @@
     }
 
     /* ==========================================================================
-       12. MODAL CÔNG BỐ & CÂU HỎI
+       13. MODAL CÔNG BỐ & CÂU HỎI (ĐÃ XÁO TRỘN A, B, C, D)
        ========================================================================== */
     function showRevealModal(studentIndex) {
       revealName.textContent = STUDENTS[studentIndex];
@@ -2020,13 +2025,16 @@
       }
 
       const qIdx = state.questionPool.pop();
-      const qData = QUESTIONS[qIdx];
-      state.currentQuestion = qData;
+      const rawQuestion = QUESTIONS[qIdx];
+
+      // Xáo trộn ngẫu nhiên 4 đáp án A, B, C, D
+      const shuffledQuestion = prepareShuffledQuestion(rawQuestion);
+      state.currentQuestion = shuffledQuestion;
       state.processingAnswer = false;
 
       qStudentName.textContent = STUDENTS[state.currentStudentIndex];
       qIndexEl.textContent = state.pickedIndices.length;
-      questionText.textContent = qData.q;
+      questionText.textContent = shuffledQuestion.q;
 
       feedbackBox.className = "";
       feedbackBox.style.display = "none";
@@ -2035,7 +2043,7 @@
 
       optionsGrid.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
-      qData.options.forEach((optText, optIdx) => {
+      shuffledQuestion.options.forEach((optText, optIdx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.dataset.optIndex = optIdx;
@@ -2048,7 +2056,7 @@
     }
 
     /* ==========================================================================
-       13. CHẤM ĐIỂM
+       14. CHẤM ĐIỂM
        ========================================================================== */
     function handleAnswerSelect(selectedIdx, clickedBtn) {
       if (state.processingAnswer || !state.currentQuestion) return;
@@ -2117,7 +2125,7 @@
     });
 
     /* ==========================================================================
-       14. BẢNG ĐIỂM
+       15. BẢNG ĐIỂM
        ========================================================================== */
     function updateScoreTable() {
       scoreTableBody.innerHTML = "";
@@ -2147,7 +2155,7 @@
     btnCloseScoreBottom.addEventListener("click", () => { playClickSound(); scoreModal.classList.remove("show"); });
 
     /* ==========================================================================
-       15. CÀI ĐẶT ÂM THANH LOCAL AUDIO & SFX
+       16. CÀI ĐẶT ÂM THANH
        ========================================================================== */
     function syncSoundUI() {
       soundToggle.classList.toggle("on", state.soundEnabled);
@@ -2168,11 +2176,8 @@
     musicToggle.addEventListener("click", () => {
       state.musicEnabled = !state.musicEnabled;
       syncSoundUI();
-      if (state.musicEnabled) {
-        localMusic.play();
-      } else {
-        localMusic.pause();
-      }
+      if (state.musicEnabled) localMusic.play();
+      else localMusic.pause();
     });
 
     musicVolumeSlider.addEventListener("input", (e) => {
@@ -2204,7 +2209,7 @@
     soundModal.addEventListener("click", (e) => { if (e.target === soundModal) soundModal.classList.remove("show"); });
 
     /* ==========================================================================
-       16. KHỞI CHẠY
+       17. KHỞI CHẠY
        ========================================================================== */
     window.addEventListener("DOMContentLoaded", async () => {
       buildTreeCards();
