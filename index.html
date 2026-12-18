@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CHRISTMAS CLASS 6H – GAME ÔNG GIÀ NOEL BỐC TÊN</title>
+  <title>CHRISTMAS CLASS 6H – GAME ÔNG GIÀ NOEL BỐC TÊN (Made by Đạt)</title>
   <style>
     :root {
       --red-main: #d9232e;
@@ -115,7 +115,20 @@
       font-size: clamp(0.65rem, 1.1vw, 0.82rem);
       color: #ffd97d;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+    }
+
+    .author-tag {
+      display: inline-block;
+      background: rgba(217, 35, 46, 0.75);
+      border: 1px solid #ffd86b;
+      color: #fff6cc;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
     .header-stats {
@@ -228,8 +241,8 @@
 
     #treeArea {
       position: relative;
-      width: min(92vw, 680px);
-      height: min(74vh, 650px);
+      width: min(86vw, 650px);
+      height: min(71vh, 620px);
       aspect-ratio: 1 / 0.96;
       display: flex;
       align-items: center;
@@ -354,13 +367,13 @@
       filter: grayscale(0.35);
     }
 
-    /* Ông già Noel: điều khiển bằng JS rAF để chạy từ ngoài vào và trèo lên cây */
+    /* ÔNG GIÀ NOEL KÍCH THƯỚC LỚN */
     #santaArea {
       position: absolute;
       left: 0;
       bottom: 0;
-      width: clamp(92px, 17vw, 168px);
-      height: clamp(92px, 17vw, 168px);
+      width: clamp(155px, 29vw, 295px);
+      height: clamp(155px, 29vw, 295px);
       z-index: 18;
       display: flex;
       align-items: flex-end;
@@ -377,18 +390,18 @@
       background-repeat: no-repeat;
       background-position: 0% 0%;
       background-size: 300% 100%;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.85));
     }
 
     #bottomControls {
       position: relative;
       z-index: 25;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 10px 16px 16px;
-      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 16px 12px;
     }
 
     #btnStart {
@@ -402,6 +415,14 @@
     @keyframes startPulse {
       0%, 100% { box-shadow: 0 4px 18px rgba(247, 183, 49, 0.55), 0 0 0 0 rgba(255, 215, 0, 0.5); }
       50% { box-shadow: 0 6px 26px rgba(247, 183, 49, 0.9), 0 0 0 10px rgba(255, 215, 0, 0); }
+    }
+
+    .footer-credit {
+      font-size: 0.78rem;
+      color: #ffd97d;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
     #flyingCard {
@@ -812,8 +833,8 @@
     @media (max-width: 768px) {
       header { padding: 8px 10px; justify-content: center; text-align: center; }
       .brand-text p { display: none; }
-      #treeArea { margin-left: 0; width: min(96vw, 500px); height: min(68vh, 560px); }
-      #santaArea { width: clamp(84px, 21vw, 132px); height: clamp(84px, 21vw, 132px); }
+      #treeArea { margin-left: 0; width: min(94vw, 490px); height: min(65vh, 530px); }
+      #santaArea { width: clamp(130px, 35vw, 205px); height: clamp(130px, 35vw, 205px); }
       .header-stats { order: 3; width: 100%; justify-content: center; }
     }
   </style>
@@ -833,8 +854,8 @@
       <div class="brand">
         <img id="headerStar" class="brand-star" alt="Star" />
         <div class="brand-text">
-          <h1>CHRISTMAS CLASS 6H</h1>
-          <p>GAME ÔNG GIÀ NOEL BỐC TÊN</p>
+          <h1>CHRISTMAS CLASS 6H <span class="author-tag">Made by Đạt</span></h1>
+          <p>GAME ÔNG GIÀ NOEL BỐC TÊN • Được làm bởi Đạt</p>
         </div>
       </div>
 
@@ -865,6 +886,7 @@
 
     <div id="bottomControls">
       <button id="btnStart" class="btn btn-gold">BẮT ĐẦU BỐC TÊN</button>
+      <div class="footer-credit">🎄 Được làm bởi Đạt – Lớp 6H 🎄</div>
     </div>
   </div>
 
@@ -941,6 +963,9 @@
       <div class="modal-actions" style="margin-top:16px;">
         <button id="btnCloseScoreBottom" class="btn btn-green">ĐÓNG BẢNG ĐIỂM</button>
       </div>
+      <div style="text-align:center; margin-top:10px; font-size:0.78rem; color:#ffd97d; font-weight:700;">
+        Được làm bởi Đạt
+      </div>
     </div>
   </div>
 
@@ -994,7 +1019,7 @@
 
   <script>
     /* ==========================================================================
-       1. CẤU HÌNH TÀI NGUYÊN ẢNH & NHẠC LOCAL
+       1. CẤU HÌNH TÀI NGUYÊN ẢNH & NHẠC LOCAL (ĐƯỢC LÀM BỞI ĐẠT)
        ========================================================================== */
     const ASSETS = {
       background: "image/background.png",
@@ -1436,6 +1461,7 @@
       });
 
       decorateTreeWithAssets();
+      preloadSantaSprites();
     }
 
     function decorateTreeWithAssets() {
@@ -1759,7 +1785,7 @@
     }
 
     /* ==========================================================================
-       10. ÔNG GIÀ NOEL: CHẠY TỪ NGOÀI VÀO + TRÈO LÊN CÂY + BỐC QUÀ
+       10. ÔNG GIÀ NOEL KÍCH THƯỚC LỚN: CHẠY TỪ NGOÀI VÀO + TRÈO LÊN CÂY
        ========================================================================== */
     let santaAnimId = null;
     let santaFrameTimer = null;
@@ -1771,12 +1797,7 @@
       cleanImageSrc(state.resolvedAssets.santaWave, (c) => { santaSpriteSheetReady.wave = c; });
     }
 
-    function applySantaSprite(type, frameIndex = 0) {
-      if (santaFrameTimer) {
-        clearInterval(santaFrameTimer);
-        santaFrameTimer = null;
-      }
-
+    function setSantaSheetFrame(type, frameIndex = 0) {
       if (type === "wave") {
         const src = santaSpriteSheetReady.wave || state.resolvedAssets.santaWave;
         santaSprite.style.backgroundImage = `url("${src}")`;
@@ -1784,32 +1805,22 @@
         santaSprite.style.backgroundPosition = "center";
         return;
       }
-
       const sheetSrc = type === "run"
         ? (santaSpriteSheetReady.run || state.resolvedAssets.santaRunSheet)
         : (santaSpriteSheetReady.gold || state.resolvedAssets.santaGoldSheet);
       const posPercent = frameIndex === 0 ? "0%" : frameIndex === 1 ? "50%" : "100%";
-
       santaSprite.style.backgroundImage = `url("${sheetSrc}")`;
       santaSprite.style.backgroundSize = "300% 100%";
       santaSprite.style.backgroundPosition = `${posPercent} 0%`;
     }
 
     function startSantaFrameCycle(type, intervalMs = 115) {
-      if (santaFrameTimer) clearInterval(santaFrameTimer);
+      stopSantaFrameCycle();
       let frame = 0;
-      applySantaSprite(type, frame);
+      setSantaSheetFrame(type, frame);
       santaFrameTimer = setInterval(() => {
         frame = (frame + 1) % 3;
-        applySantaSprite(type, frame);
-        // Dừng cycle vì applySantaSprite đã clear interval nếu gọi lại; nên set trực tiếp:
-        const sheetSrc = type === "run"
-          ? (santaSpriteSheetReady.run || state.resolvedAssets.santaRunSheet)
-          : (santaSpriteSheetReady.gold || state.resolvedAssets.santaGoldSheet);
-        const posPercent = frame === 0 ? "0%" : frame === 1 ? "50%" : "100%";
-        santaSprite.style.backgroundImage = `url("${sheetSrc}")`;
-        santaSprite.style.backgroundSize = "300% 100%";
-        santaSprite.style.backgroundPosition = `${posPercent} 0%`;
+        setSantaSheetFrame(type, frame);
       }, intervalMs);
     }
 
@@ -1833,8 +1844,8 @@
       return {
         stageW: rect.width,
         stageH: rect.height,
-        baseX: 8,
-        baseY: 8
+        baseX: 6,
+        baseY: 4
       };
     }
 
@@ -1842,48 +1853,44 @@
       santaArea.style.transform = `translate3d(${x}px, ${-yFromBottom}px, 0) rotate(${rotDeg}deg) scale(${scale})`;
     }
 
-    // Đưa Santa ra ngoài màn hình bên trái (chờ chạy vào)
     function resetSantaIdle() {
       stopSantaAnim();
       const { stageW, baseY } = getStageBaseCoords();
-      const offscreenX = -Math.max(stageW * 0.85, santaArea.offsetWidth + 120);
+      const santaW = santaArea.offsetWidth || 240;
+      const offscreenX = -Math.max(stageW * 0.85, santaW + 160);
       setSantaTransform(offscreenX, baseY, 0, 1);
       if (santaSpriteSheetReady.wave) {
-        applySantaSprite("wave");
+        setSantaSheetFrame("wave");
       }
     }
 
-    // Giai đoạn 1: Chạy từ bên ngoài màn hình trái vào gốc cây
+    // 1. Chạy từ ngoài màn hình bên trái vào gốc cây
     function animateSantaRunIn(onComplete) {
       stopSantaAnim();
-      const { stageW, baseX, baseY } = getStageBaseCoords();
-      const startX = -Math.max(stageW * 0.85, santaArea.offsetWidth + 140);
-      const endX = Math.max(baseX + 4, stageW * 0.03);
-      const duration = 780;
+      const { stageW, baseY } = getStageBaseCoords();
+      const santaW = santaArea.offsetWidth || 240;
+      const startX = -Math.max(stageW * 0.85, santaW + 160);
+      const endX = Math.max(8, stageW * 0.03);
+      const duration = 760;
       const startTime = performance.now();
 
-      startSantaFrameCycle("run", 115);
+      startSantaFrameCycle("run", 110);
 
       function step(now) {
         const t = Math.min(1, (now - startTime) / duration);
-        // Ease-out nhẹ để chạy vào mượt
         const easeT = 1 - Math.pow(1 - t, 2.2);
         const curX = startX + (endX - startX) * easeT;
-        const bounceY = Math.abs(Math.sin(t * Math.PI * 6)) * 10;
-        const tilt = Math.sin(t * Math.PI * 12) * 3;
+        const bounceY = Math.abs(Math.sin(t * Math.PI * 6)) * 14;
+        const tilt = Math.sin(t * Math.PI * 12) * 4;
 
-        setSantaTransform(curX, baseY + bounceY, tilt, 1);
+        setSantaTransform(curX, baseY + bounceY, tilt, 1.04);
 
         if (t < 1) {
           santaAnimId = requestAnimationFrame(step);
         } else {
-          setSantaTransform(endX, baseY, 0, 1);
+          setSantaTransform(endX, baseY, 0, 1.04);
           stopSantaFrameCycle();
-          // Đứng chờ ở gốc cây trong tư thế cầm thỏi vàng / sẵn sàng
-          const goldSrc = santaSpriteSheetReady.gold || state.resolvedAssets.santaGoldSheet;
-          santaSprite.style.backgroundImage = `url("${goldSrc}")`;
-          santaSprite.style.backgroundSize = "300% 100%";
-          santaSprite.style.backgroundPosition = "0% 0%";
+          setSantaSheetFrame("gold", 0);
           if (onComplete) onComplete(endX, baseY);
         }
       }
@@ -1891,31 +1898,30 @@
       santaAnimId = requestAnimationFrame(step);
     }
 
-    // Giai đoạn 2: Trèo từ gốc cây lên đúng thẻ tên mục tiêu và bốc quà
+    // 2. Trèo từ gốc cây lên thẻ tên mục tiêu và bốc quà
     function animateSantaClimbToCard(cardEl, onReached) {
       stopSantaAnim();
 
       const stageRect = stageEl.getBoundingClientRect();
       const cRect = cardEl.getBoundingClientRect();
-      const santaW = santaArea.offsetWidth || 140;
-      const santaH = santaArea.offsetHeight || 140;
+      const santaW = santaArea.offsetWidth || 260;
+      const santaH = santaArea.offsetHeight || 260;
 
       const { baseX, baseY, stageW, stageH } = getStageBaseCoords();
-      const startX = Math.max(baseX + 4, stageW * 0.03);
+      const startX = Math.max(baseX + 2, stageW * 0.03);
       const startY = baseY;
 
-      // Tọa độ đích: đưa Santa trèo tới nhánh cây chứa thẻ
       const cardCenterX = cRect.left + cRect.width / 2 - stageRect.left;
       const cardCenterYFromBottom = stageRect.bottom - (cRect.top + cRect.height / 2);
 
-      let endX = cardCenterX - santaW * 0.52;
-      let endY = cardCenterYFromBottom - santaH * 0.36;
+      // Ông già Noel to nên canh lệch trái để thân ôm sát thẻ tên
+      let endX = cardCenterX - santaW * 0.48;
+      let endY = cardCenterYFromBottom - santaH * 0.42;
 
-      // Giới hạn trong khung sân khấu để không bị khuất
-      endX = Math.max(6, Math.min(stageW - santaW * 0.55, endX));
-      endY = Math.max(24, Math.min(stageH - santaH * 0.55, endY));
+      endX = Math.max(4, Math.min(stageW - santaW * 0.58, endX));
+      endY = Math.max(18, Math.min(stageH - santaH * 0.52, endY));
 
-      const duration = 820;
+      const duration = 840;
       const startTime = performance.now();
       let lastClimbSound = 0;
 
@@ -1923,21 +1929,18 @@
 
       function step(now) {
         const t = Math.min(1, (now - startTime) / duration);
-        // Smoothstep cho chuyển động leo trèo
         const easeT = t * t * (3 - 2 * t);
 
-        // Uốn lượn trái-phải như đang bám cành cây trèo lên
-        const swayAmplitude = 18 * (1 - t * 0.35);
+        const swayAmplitude = 22 * (1 - t * 0.35);
         const sway = Math.sin(t * Math.PI * 4) * swayAmplitude;
-
-        // Nhún từng bước trèo
-        const stepBounce = Math.abs(Math.sin(t * Math.PI * 7)) * 12;
+        const stepBounce = Math.abs(Math.sin(t * Math.PI * 7)) * 15;
 
         const curX = startX + (endX - startX) * easeT + sway;
         const curY = startY + (endY - startY) * easeT + stepBounce;
-        const tilt = Math.sin(t * Math.PI * 7) * 8;
+        const tilt = Math.sin(t * Math.PI * 7) * 9;
+        const climbScale = 1.06 + Math.sin(t * Math.PI) * 0.05;
 
-        setSantaTransform(curX, curY, tilt, 1);
+        setSantaTransform(curX, curY, tilt, climbScale);
 
         if (now - lastClimbSound > 140) {
           playClimbSound();
@@ -1947,18 +1950,13 @@
         if (t < 1) {
           santaAnimId = requestAnimationFrame(step);
         } else {
-          setSantaTransform(endX, endY, -6, 1);
+          setSantaTransform(endX, endY, -8, 1.12);
           stopSantaFrameCycle();
-
-          // Đổi sang tư thế bốc quà / cầm thỏi vàng
-          const goldSrc = santaSpriteSheetReady.gold || state.resolvedAssets.santaGoldSheet;
-          santaSprite.style.backgroundImage = `url("${goldSrc}")`;
-          santaSprite.style.backgroundSize = "300% 100%";
-          santaSprite.style.backgroundPosition = "50% 0%";
+          setSantaSheetFrame("gold", 1);
 
           setTimeout(() => {
-            santaSprite.style.backgroundPosition = "100% 0%";
-            spawnConfetti(45, cRect.left + cRect.width / 2, cRect.top + cRect.height / 2);
+            setSantaSheetFrame("gold", 2);
+            spawnConfetti(50, cRect.left + cRect.width / 2, cRect.top + cRect.height / 2);
             if (onReached) onReached();
           }, 220);
         }
@@ -1967,21 +1965,20 @@
       santaAnimId = requestAnimationFrame(step);
     }
 
-    // Sau khi bốc xong: trượt/nhảy xuống khỏi cây rồi rời ra ngoài hoặc đứng chờ
+    // 3. Tụt xuống khỏi cây sau khi bốc quà
     function animateSantaClimbDown(onComplete) {
       stopSantaAnim();
 
       const { baseX, baseY, stageW } = getStageBaseCoords();
-      const santaW = santaArea.offsetWidth || 140;
+      const santaW = santaArea.offsetWidth || 260;
 
-      // Lấy ma trận transform hiện tại để biết vị trí đang đứng trên cây
       const style = window.getComputedStyle(santaArea);
       const matrix = new DOMMatrixReadOnly(style.transform);
       const currentX = matrix.m41;
       const currentYFromBottom = -matrix.m42;
 
-      const midX = Math.max(6, Math.min(stageW - santaW, currentX));
-      const landX = Math.max(baseX + 4, stageW * 0.03);
+      const midX = Math.max(4, Math.min(stageW - santaW, currentX));
+      const landX = Math.max(baseX + 2, stageW * 0.03);
       const landY = baseY;
       const duration = 650;
       const startTime = performance.now();
@@ -1993,16 +1990,17 @@
         const easeT = t * t;
 
         const curX = midX + (landX - midX) * easeT;
-        const curY = currentYFromBottom + (landY - currentYFromBottom) * easeT + Math.sin(t * Math.PI) * 22;
-        const tilt = Math.sin(t * Math.PI) * 10;
+        const curY = currentYFromBottom + (landY - currentYFromBottom) * easeT + Math.sin(t * Math.PI) * 26;
+        const tilt = Math.sin(t * Math.PI) * 11;
 
-        setSantaTransform(curX, curY, tilt, 1);
+        setSantaTransform(curX, curY, tilt, 1.08 - t * 0.04);
 
         if (t < 1) {
           santaAnimId = requestAnimationFrame(step);
         } else {
-          setSantaTransform(landX, landY, 0, 1);
+          setSantaTransform(landX, landY, 0, 1.04);
           stopSantaFrameCycle();
+          setSantaSheetFrame("wave");
           if (onComplete) onComplete();
         }
       }
@@ -2075,7 +2073,7 @@
     }
 
     /* ==========================================================================
-       12. BỐC TÊN: ÔNG GIÀ NOEL CHẠY TỪ NGOÀI VÀO -> TRÈO LÊN CÂY BỐC QUÀ
+       12. BỐC TÊN
        ========================================================================== */
     function startDrawProcess() {
       if (state.isDrawing) return;
@@ -2099,9 +2097,7 @@
         }
       });
 
-      // 1. Ông già Noel chạy từ bên ngoài màn hình vào gốc cây
       animateSantaRunIn(() => {
-        // 2. Thẻ tên nhấp nháy và quay số chọn học sinh
         const randPoolIndex = Math.floor(Math.random() * state.remainingIndices.length);
         const chosenStudentIndex = state.remainingIndices[randPoolIndex];
         runRollingEffect(chosenStudentIndex);
@@ -2142,7 +2138,6 @@
             targetCard.classList.remove("blink");
             targetCard.classList.add("active");
 
-            // 3. Ông già Noel trèo lên cây tới thẻ mục tiêu và bốc quà
             animateSantaClimbToCard(targetCard, () => {
               performCardFlyOut(targetIndex, targetCard);
             });
@@ -2200,10 +2195,8 @@
         updateHeaderStats();
         showRevealModal(studentIndex);
 
-        // Ông già Noel tụt xuống khỏi cây sau khi bốc quà xong
         animateSantaClimbDown(() => {
-          // Sau khi xuống đất, đứng chờ ở gốc cây
-          applySantaSprite("wave");
+          setSantaSheetFrame("wave");
         });
       }, 760);
     }
@@ -2311,7 +2304,6 @@
       state.isDrawing = false;
       state.processingAnswer = false;
 
-      // Đưa Santa ra ngoài chuẩn bị chạy vào cho lượt kế tiếp
       resetSantaIdle();
 
       if (state.pickedIndices.length >= 39) {
@@ -2419,6 +2411,7 @@
     soundModal.addEventListener("click", (e) => { if (e.target === soundModal) soundModal.classList.remove("show"); });
 
     window.addEventListener("resize", () => {
+      resizeCanvases();
       if (!state.isDrawing && state.pickedIndices.length === 0) {
         resetSantaIdle();
       }
@@ -2433,13 +2426,11 @@
       updateScoreTable();
 
       await initAssets();
-      preloadSantaSprites();
       loadSnowflakeImg();
       localMusic.init();
       syncSoundUI();
 
-      // Đặt Santa sẵn sàng ngoài màn hình bên trái
-      setTimeout(() => resetSantaIdle(), 100);
+      setTimeout(() => resetSantaIdle(), 120);
     });
   </script>
 </body>
