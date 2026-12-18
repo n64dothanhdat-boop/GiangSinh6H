@@ -33,10 +33,10 @@
       color: #fff;
     }
 
-    /* Background Scene */
     #bgLayer {
       position: fixed;
       inset: 0;
+      background-color: #0b2416;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -52,7 +52,6 @@
       pointer-events: none;
     }
 
-    /* Canvas Layers */
     #snowCanvas, #fxCanvas {
       position: fixed;
       inset: 0;
@@ -63,7 +62,6 @@
     #snowCanvas { z-index: 2; }
     #fxCanvas { z-index: 90; }
 
-    /* Main App Container */
     #app {
       position: relative;
       z-index: 10;
@@ -74,7 +72,6 @@
       justify-content: space-between;
     }
 
-    /* Header */
     header {
       display: flex;
       align-items: center;
@@ -174,15 +171,8 @@
       white-space: nowrap;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      filter: grayscale(0.4);
-    }
+    .btn:active:not(:disabled) { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); }
 
     .btn-gold {
       background: linear-gradient(180deg, #fff3b0 0%, #f7b731 48%, #c97b00 100%);
@@ -229,7 +219,6 @@
       border-color: #f7b731;
     }
 
-    /* Main Game Stage */
     #stage {
       position: relative;
       flex: 1;
@@ -241,7 +230,6 @@
       padding: 6px 12px;
     }
 
-    /* Tree + Cards Container */
     #treeArea {
       position: relative;
       width: min(92vw, 680px);
@@ -310,7 +298,6 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
     }
 
-    /* 39 Student Name Cards */
     #cardsLayer {
       position: absolute;
       inset: 0;
@@ -371,7 +358,6 @@
       filter: grayscale(0.35);
     }
 
-    /* Santa Container */
     #santaArea {
       position: absolute;
       left: clamp(4px, 2.5vw, 36px);
@@ -399,7 +385,6 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
     }
 
-    /* Bottom Controls */
     #bottomControls {
       position: relative;
       z-index: 25;
@@ -424,7 +409,6 @@
       50% { box-shadow: 0 6px 26px rgba(247, 183, 49, 0.9), 0 0 0 10px rgba(255, 215, 0, 0); }
     }
 
-    /* Flying Card Element */
     #flyingCard {
       position: fixed;
       z-index: 80;
@@ -442,7 +426,6 @@
       transition: none;
     }
 
-    /* Modals / Overlays */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -516,11 +499,8 @@
       transition: background 0.2s;
     }
 
-    .close-btn:hover {
-      background: #d9232e;
-    }
+    .close-btn:hover { background: #d9232e; }
 
-    /* Reveal Modal */
     #revealModal .modal-box {
       text-align: center;
       border-color: #ffe57f;
@@ -573,7 +553,6 @@
       50% { transform: translateY(-7px) rotate(3deg); }
     }
 
-    /* Question Modal */
     .question-meta {
       display: flex;
       align-items: center;
@@ -604,9 +583,7 @@
     }
 
     @media (min-width: 560px) {
-      .options-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .options-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .option-btn {
@@ -632,9 +609,7 @@
       transform: translateX(3px);
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
+    .option-btn:disabled { cursor: default; }
 
     .option-letter {
       width: 30px;
@@ -681,9 +656,7 @@
       animation: popIn 0.3s ease;
     }
 
-    #feedbackBox.show {
-      display: block;
-    }
+    #feedbackBox.show { display: block; }
 
     #feedbackBox.correct-fb {
       background: rgba(46, 213, 115, 0.2);
@@ -709,7 +682,6 @@
       flex-wrap: wrap;
     }
 
-    /* Scoreboard Table */
     .score-table-wrap {
       max-height: 58vh;
       overflow-y: auto;
@@ -741,13 +713,8 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    table.score-table tr:nth-child(even) {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    table.score-table tr.has-score {
-      background: rgba(247, 183, 49, 0.12);
-    }
+    table.score-table tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+    table.score-table tr.has-score { background: rgba(247, 183, 49, 0.12); }
 
     .score-badge {
       display: inline-block;
@@ -757,17 +724,9 @@
       font-size: 0.82rem;
     }
 
-    .score-badge.zero {
-      background: rgba(255, 255, 255, 0.1);
-      color: #bbb;
-    }
+    .score-badge.zero { background: rgba(255, 255, 255, 0.1); color: #bbb; }
+    .score-badge.positive { background: linear-gradient(180deg, #ffe57f 0%, #f7b731 100%); color: #3b1c00; }
 
-    .score-badge.positive {
-      background: linear-gradient(180deg, #ffe57f 0%, #f7b731 100%);
-      color: #3b1c00;
-    }
-
-    /* Sound & NCS Settings Box */
     .sound-panel {
       display: flex;
       flex-direction: column;
@@ -804,11 +763,6 @@
       user-select: text;
     }
 
-    .ncs-input-row input[type="text"]:focus {
-      border-color: #ffe57f;
-      box-shadow: 0 0 10px rgba(247, 183, 49, 0.35);
-    }
-
     input[type="range"] {
       accent-color: #f7b731;
       width: 120px;
@@ -827,10 +781,7 @@
       flex-shrink: 0;
     }
 
-    .toggle-switch.on {
-      background: #2ed573;
-      border-color: #a8ffcb;
-    }
+    .toggle-switch.on { background: #2ed573; border-color: #a8ffcb; }
 
     .toggle-switch::after {
       content: '';
@@ -845,11 +796,8 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
     }
 
-    .toggle-switch.on::after {
-      transform: translateX(25px);
-    }
+    .toggle-switch.on::after { transform: translateX(25px); }
 
-    /* Toast Notification */
     #toast {
       position: fixed;
       top: 76px;
@@ -870,54 +818,25 @@
       white-space: nowrap;
     }
 
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 768px) {
-      header {
-        padding: 8px 10px;
-        justify-content: center;
-        text-align: center;
-      }
-      .brand-text p {
-        display: none;
-      }
-      #treeArea {
-        margin-left: 0;
-        width: min(96vw, 500px);
-        height: min(68vh, 560px);
-      }
-      #santaArea {
-        width: clamp(90px, 24vw, 140px);
-        height: clamp(90px, 24vw, 140px);
-        left: 4px;
-        bottom: 6px;
-        opacity: 0.95;
-      }
-      .header-stats {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-      }
+      header { padding: 8px 10px; justify-content: center; text-align: center; }
+      .brand-text p { display: none; }
+      #treeArea { margin-left: 0; width: min(96vw, 500px); height: min(68vh, 560px); }
+      #santaArea { width: clamp(90px, 24vw, 140px); height: clamp(90px, 24vw, 140px); left: 4px; bottom: 6px; opacity: 0.95; }
+      .header-stats { order: 3; width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Layer -->
   <div id="bgLayer"></div>
   <div id="bgOverlay"></div>
-
-  <!-- Snow & FX Canvases -->
   <canvas id="snowCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
-
-  <!-- Audio Element for NCS MP3 -->
   <audio id="ncsAudio" loop preload="auto"></audio>
 
-  <!-- Main App -->
   <div id="app">
     <header>
       <div class="brand">
@@ -941,7 +860,6 @@
     </header>
 
     <main id="stage">
-      <!-- Tree & 39 Name Cards -->
       <div id="treeArea">
         <div class="tree-glow"></div>
         <img id="topStarGlow" alt="Star Burst" />
@@ -949,7 +867,6 @@
         <div id="cardsLayer"></div>
       </div>
 
-      <!-- Santa Claus -->
       <div id="santaArea">
         <div id="santaSprite"></div>
       </div>
@@ -960,13 +877,10 @@
     </div>
   </div>
 
-  <!-- Flying Card Element -->
   <div id="flyingCard"></div>
-
-  <!-- Toast Notification -->
   <div id="toast"></div>
 
-  <!-- REVEAL STUDENT MODAL -->
+  <!-- REVEAL MODAL -->
   <div id="revealModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="reveal-label">HỌC SINH ĐƯỢC CHỌN</div>
@@ -1000,9 +914,7 @@
       </div>
 
       <div id="questionText">Nội dung câu hỏi...</div>
-
       <div id="optionsGrid" class="options-grid"></div>
-
       <div id="feedbackBox"></div>
 
       <div class="modal-actions">
@@ -1041,7 +953,7 @@
     </div>
   </div>
 
-  <!-- SOUND & NCS SETTINGS MODAL -->
+  <!-- SOUND MODAL -->
   <div id="soundModal" class="modal-backdrop">
     <div class="modal-box" style="width:min(94vw, 520px);">
       <div class="modal-header">
@@ -1060,8 +972,8 @@
 
         <div class="sound-row">
           <div>
-            <div style="font-weight:800; color:#ffe57f;">Nhạc nền NCS (NoCopyrightSounds)</div>
-            <div style="font-size:0.8rem; color:#b7d9c4;">Tự phát khi bắt đầu chơi</div>
+            <div style="font-weight:800; color:#ffe57f;">Nhạc nền NCS</div>
+            <div style="font-size:0.8rem; color:#b7d9c4;">Tự động phát khi bắt đầu chơi</div>
           </div>
           <div id="musicToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
         </div>
@@ -1076,17 +988,13 @@
 
         <div class="sound-row" style="flex-direction:column; align-items:stretch;">
           <div style="font-weight:800; color:#ffe57f; font-size:0.9rem;">
-            Nguồn nhạc NCS (mặc định: <code>audio/ncs.mp3</code> trên GitHub)
-          </div>
-          <div style="font-size:0.78rem; color:#b7d9c4; margin-top:2px;">
-            Bạn có thể thả file <code>audio/ncs.mp3</code> vào repo hoặc dán link MP3 NCS trực tiếp bên dưới:
+            Nguồn nhạc trong thư mục <code>audio/</code> (tự động quét file .mp3)
           </div>
           <div class="ncs-input-row">
-            <input id="ncsUrlInput" type="text" placeholder="audio/ncs.mp3 hoặc https://.../ncs.mp3" />
+            <input id="ncsUrlInput" type="text" placeholder="audio/ncs.mp3 hoặc link MP3 trực tiếp" />
             <button id="btnApplyNcs" class="btn btn-gold" style="padding:8px 14px;">ÁP DỤNG</button>
           </div>
           <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-            <button id="btnUseLocalNcs" class="btn btn-dark" style="padding:7px 12px; font-size:0.78rem;">Dùng file audio/ncs.mp3</button>
             <button id="btnUseSynthNcs" class="btn btn-dark" style="padding:7px 12px; font-size:0.78rem;">Dùng NCS EDM Synth nội bộ</button>
           </div>
         </div>
@@ -1100,31 +1008,30 @@
 
   <script>
     /* ==========================================================================
-       1. QUẢN LÝ TÀI NGUYÊN ẢNH & NHẠC NCS (CẤU HÌNH CHO GITHUB PAGES)
+       1. CẤU HÌNH TÀI NGUYÊN (TỰ ĐỘNG QUÉT image/ VÀ audio/)
        ========================================================================== */
     const ASSETS = {
-      background: "images/background.png",     // Ảnh nền làng Giáng Sinh
-      tree: "images/tree.png",                 // Cây thông Noel
-      gift: "images/gift.png",                 // Hộp quà đỏ nơ vàng
-      starBurst: "images/star_burst.png",      // Ngôi sao lóe sáng
-      ornament: "images/ornament.png",         // Quả châu hoa tuyết
-      ribbon: "images/ribbon.png",             // Dây ruy băng đỏ-vàng
-      santaWave: "images/santa_wave.png",      // Ông già Noel vẫy tay
-      santaGoldSheet: "images/santa_gold.png", // Ảnh 3 tư thế cầm thỏi vàng
-      santaRunSheet: "images/santa_run.png",   // Ảnh 3 tư thế chạy
-      snowflake: "images/snowflake.png",       // Bông tuyết
-      trunk: "images/trunk.png"                // Thân/cành cây phủ tuyết
+      background: "image/background.png",
+      tree: "image/tree.png",
+      gift: "image/gift.png",
+      starBurst: "image/star_burst.png",
+      ornament: "image/ornament.png",
+      ribbon: "image/ribbon.png",
+      santaWave: "image/santa_wave.png",
+      santaGoldSheet: "image/santa_gold.png",
+      santaRunSheet: "image/santa_run.png",
+      snowflake: "image/snowflake.png",
+      trunk: "image/trunk.png"
     };
 
-    // Cấu hình nhạc NCS: thả file vào audio/ncs.mp3 hoặc đổi URL trực tiếp
     const MUSIC_CONFIG = {
       localFile: "audio/ncs.mp3",
-      customUrl: "", // Có thể dán link MP3 NCS trực tiếp vào đây
+      customUrl: "",
       volume: 0.65
     };
 
     /* ==========================================================================
-       2. DANH SÁCH CHÍNH XÁC 39 HỌC SINH LỚP 6H
+       2. DANH SÁCH 39 HỌC SINH LỚP 6H
        ========================================================================== */
     const STUDENTS = [
       "Trần Hà Anh",
@@ -1169,288 +1076,68 @@
     ];
 
     /* ==========================================================================
-       3. NGÂN HÀNG 55 CÂU HỎI GIÁNG SINH LỚP 6 (4 ĐÁP ÁN A, B, C, D)
+       3. 55 CÂU HỎI GIÁNG SINH
        ========================================================================== */
     const QUESTIONS = [
-      {
-        q: "Ông già Noel thường được gọi là gì trong tiếng Anh?",
-        options: ["Santa Claus", "Father Time", "Easter Bunny", "Jack Frost"],
-        answer: 0
-      },
-      {
-        q: "Theo truyền thuyết, Ông già Noel sống ở đâu?",
-        options: ["Bắc Cực", "Sa mạc Sahara", "Rừng Amazon", "Đỉnh Everest"],
-        answer: 0
-      },
-      {
-        q: "Chú tuần lộc nổi tiếng nhất dẫn đầu đoàn xe của Ông già Noel có chiếc mũi màu gì?",
-        options: ["Màu đỏ", "Màu xanh dương", "Màu vàng", "Màu tím"],
-        answer: 0
-      },
-      {
-        q: "Theo truyền thuyết, Ông già Noel đi phát quà bằng phương tiện gì?",
-        options: ["Xe kéo do tuần lộc kéo", "Tàu hỏa hơi nước", "Thuyền buồm", "Xe đạp bay"],
-        answer: 0
-      },
-      {
-        q: "Ông già Noel thường chui vào nhà qua đâu để tặng quà cho trẻ em?",
-        options: ["Ống khói", "Cửa sổ mái", "Cống ngầm", "Ban công"],
-        answer: 0
-      },
-      {
-        q: "Loại cây nào là biểu tượng chính của lễ Giáng Sinh?",
-        options: ["Cây thông Noel", "Cây tre", "Cây phượng", "Cây xương rồng"],
-        answer: 0
-      },
-      {
-        q: "Ngôi sao đặt trên đỉnh cây thông Noel tượng trưng cho điều gì?",
-        options: ["Ngôi sao Bethlehem", "Mặt trời mùa hè", "Sao Hỏa", "Mặt trăng"],
-        answer: 0
-      },
-      {
-        q: "Ngày lễ Giáng Sinh được tổ chức vào ngày nào hàng năm?",
-        options: ["25 tháng 12", "1 tháng 1", "24 tháng 11", "15 tháng 10"],
-        answer: 0
-      },
-      {
-        q: "Trong Kinh Thánh, Chúa Giê-su được sinh ra ở đâu?",
-        options: ["Chuồng ngựa tại Bethlehem", "Cung điện Hoàng gia", "Bệnh viện thành phố", "Bờ biển Galilee"],
-        answer: 0
-      },
-      {
-        q: "Ai là những vị khách đầu tiên đến thăm Chúa Hài Đồng trong đêm Giáng Sinh?",
-        options: ["Các mục đồng", "Các phi hành gia", "Các võ sĩ", "Các thương nhân"],
-        answer: 0
-      },
-      {
-        q: "Ba vị vua phương Đông đã mang những lễ vật gì đến dâng Chúa Giê-su?",
-        options: ["Vàng, nhũ hương và mộc dược", "Bạc, ngọc trai và lụa", "Bánh mì, sữa và mật ong", "Trầm hương, gạo và muối"],
-        answer: 0
-      },
-      {
-        q: "Trước khi được gọi là Santa Claus, nhân vật này có tên gốc là gì?",
-        options: ["Thánh Nicholas", "Thánh Peter", "Thánh Paul", "Thánh George"],
-        answer: 0
-      },
-      {
-        q: "Thánh Nicholas nguyên là giám mục của thành phố nào?",
-        options: ["Myra", "Roma", "Paris", "Luân Đôn"],
-        answer: 0
-      },
-      {
-        q: "Hai màu sắc chủ đạo không thể thiếu trong lễ Giáng Sinh là gì?",
-        options: ["Đỏ và xanh lá", "Tím và đen", "Hồng và xám", "Nâu và cam"],
-        answer: 0
-      },
-      {
-        q: "Bánh quy và sữa để trước lò sưởi trong đêm Noel dành cho ai?",
-        options: ["Ông già Noel", "Chú mèo", "Người tuyết", "Chim cổ đỏ"],
-        answer: 0
-      },
-      {
-        q: "Loài cây nào thường được dùng làm vòng hoa treo cửa trong dịp Noel?",
-        options: ["Cây nhựa ruồi (Holly)", "Cây chuối", "Cây bàng", "Cây dừa"],
-        answer: 0
-      },
-      {
-        q: "Quả màu đỏ trên vòng hoa Noel tượng trưng cho điều gì?",
-        options: ["Máu của Chúa Giê-su", "Lửa trại mùa hè", "Quả táo đỏ", "Mặt trời mùa đông"],
-        answer: 0
-      },
-      {
-        q: "Bài hát nổi tiếng \"Jingle Bells\" nói về hoạt động gì?",
-        options: ["Đi xe trượt tuyết", "Trồng cây mùa xuân", "Bơi thuyền", "Nấu ăn"],
-        answer: 0
-      },
-      {
-        q: "Tên của chú tuần lộc mũi đỏ trong truyền thuyết là gì?",
-        options: ["Rudolph", "Dasher", "Dancer", "Comet"],
-        answer: 0
-      },
-      {
-        q: "Theo bài thơ nổi tiếng \"A Visit from St. Nicholas\", đội tuần lộc chính của Ông già Noel gồm mấy con?",
-        options: ["8 con", "4 con", "12 con", "6 con"],
-        answer: 0
-      },
-      {
-        q: "Món ăn truyền thống trong bữa tiệc Giáng Sinh ở nhiều nước phương Tây là gì?",
-        options: ["Gà tây quay", "Phở bò", "Sushi", "Bánh xèo"],
-        answer: 0
-      },
-      {
-        q: "Loại kẹo hình gậy được trang trí phổ biến trong dịp Noel có tên là gì?",
-        options: ["Candy cane", "Lollipop", "Chocolate bar", "Marshmallow"],
-        answer: 0
-      },
-      {
-        q: "Kẹo gậy (Candy cane) truyền thống có hai màu gì?",
-        options: ["Đỏ và trắng", "Xanh và vàng", "Đen và trắng", "Tím và hồng"],
-        answer: 0
-      },
-      {
-        q: "Tục lệ treo tất (vớ) Giáng Sinh bắt nguồn từ câu chuyện về ai?",
-        options: ["Thánh Nicholas", "Vua Arthur", "Robin Hood", "Nữ hoàng Victoria"],
-        answer: 0
-      },
-      {
-        q: "Đêm trước ngày Giáng Sinh (24/12) được gọi là gì?",
-        options: ["Đêm Vọng Lễ (Christmas Eve)", "Đêm Giao Thừa", "Đêm Trung Thu", "Đêm Halloween"],
-        answer: 0
-      },
-      {
-        q: "Từ \"Christmas\" có nguồn gốc từ cụm từ nào?",
-        options: ["Christ's Mass (Lễ của Chúa Ki-tô)", "Winter Snow", "Winter Star", "Cold Morning"],
-        answer: 0
-      },
-      {
-        q: "Quà Giáng Sinh thường được mọi người đặt ở đâu trong nhà?",
-        options: ["Dưới gốc cây thông Noel", "Trên nóc tủ lạnh", "Trong nhà tắm", "Trên bàn học"],
-        answer: 0
-      },
-      {
-        q: "Ông già Noel thường mặc bộ trang phục màu gì?",
-        options: ["Đỏ với viền lông trắng", "Xanh lá với viền vàng", "Tím với viền đen", "Xanh dương với viền bạc"],
-        answer: 0
-      },
-      {
-        q: "Hình ảnh Ông già Noel mặc đồ đỏ trắng phổ biến hiện nay được quảng bá rộng rãi bởi hãng nước ngọt nào?",
-        options: ["Coca-Cola", "Pepsi", "Sprite", "Fanta"],
-        answer: 0
-      },
-      {
-        q: "Người tuyết (Snowman) thường được làm bằng gì?",
-        options: ["Tuyết", "Cát", "Bông gòn", "Đá cuội"],
-        answer: 0
-      },
-      {
-        q: "Chiếc mũi của người tuyết thường được làm bằng loại rau củ nào?",
-        options: ["Cà rốt", "Bắp cải", "Khoai tây", "Hành tây"],
-        answer: 0
-      },
-      {
-        q: "Loài chim nhỏ màu đỏ ngực nào thường xuất hiện trên thiệp Giáng Sinh?",
-        options: ["Chim cổ đỏ (Robin)", "Chim cánh cụt", "Chim đại bàng", "Chim công"],
-        answer: 0
-      },
-      {
-        q: "Ai là người đã phổ biến việc trang trí cây thông Noel trong hoàng cung nước Anh thế kỷ 19?",
-        options: ["Hoàng tử Albert", "Vua Henry VIII", "Napoleon", "Julius Caesar"],
-        answer: 0
-      },
-      {
-        q: "Tập quán hát các bài hát Giáng Sinh đi từ nhà này sang nhà khác gọi là gì?",
-        options: ["Hát mừng Giáng Sinh (Carol singing)", "Hát ru", "Hát quan họ", "Hát xẩm"],
-        answer: 0
-      },
-      {
-        q: "Biểu tượng vòng tròn kết bằng lá xanh và nơ đỏ thường được treo ở đâu trong dịp Noel?",
-        options: ["Trên cánh cửa ra vào", "Dưới gầm giường", "Trong tủ giày", "Sau cánh cửa nhà tắm"],
-        answer: 0
-      },
-      {
-        q: "Câu nói cửa miệng nổi tiếng của Ông già Noel khi cười là gì?",
-        options: ["Ho Ho Ho", "Ha Ha Ha", "Hi Hi Hi", "He He He"],
-        answer: 0
-      },
-      {
-        q: "Loại bánh đặc trưng thường được nướng thành hình người trong dịp Giáng Sinh là gì?",
-        options: ["Bánh gừng (Gingerbread)", "Bánh chưng", "Bánh trung thu", "Bánh tiêu"],
-        answer: 0
-      },
-      {
-        q: "Ngôi nhà làm bằng bánh gừng và kẹo ngọt trong dịp Noel được gọi là gì?",
-        options: ["Ngôi nhà bánh gừng (Gingerbread house)", "Lâu đài kẹo bông", "Nhà bánh mì", "Nhà sô-cô-la"],
-        answer: 0
-      },
-      {
-        q: "Ngày 26 tháng 12 (ngay sau Giáng Sinh) được gọi là ngày gì ở nhiều nước?",
-        options: ["Boxing Day (Ngày tặng quà)", "Black Friday", "Cyber Monday", "April Fool"],
-        answer: 0
-      },
-      {
-        q: "Ở Việt Nam, lễ Giáng Sinh còn được gọi thân thuộc bằng tên nào?",
-        options: ["Lễ Noel", "Lễ Vu Lan", "Lễ Thanh Minh", "Lễ Đoan Ngọ"],
-        answer: 0
-      },
-      {
-        q: "Những chiếc chuông nhỏ rung vang trong dịp Noel tượng trưng cho điều gì?",
-        options: ["Niềm vui và sự loan báo Tin Lành", "Sự sợ hãi", "Mùa thu hoạch", "Giờ đi ngủ"],
-        answer: 0
-      },
-      {
-        q: "Loại quả khô nào thường được dùng để trang trí cùng cây thông và vòng hoa Noel?",
-        options: ["Quả thông", "Quả dừa", "Quả bí ngô", "Quả dưa hấu"],
-        answer: 0
-      },
-      {
-        q: "Ánh sáng nến trong đêm Giáng Sinh tượng trưng cho điều gì?",
-        options: ["Hy vọng và ánh sáng của Chúa Giê-su", "Bóng tối mùa đông", "Sức nóng mùa hè", "Sự giàu có"],
-        answer: 0
-      },
-      {
-        q: "Quốc gia nào nổi tiếng với những khu chợ Giáng Sinh lâu đời và lớn nhất châu Âu?",
-        options: ["Đức", "Ai Cập", "Ấn Độ", "Brazil"],
-        answer: 0
-      },
-      {
-        q: "Trong tiếng Pháp, Ông già Noel được gọi là gì?",
-        options: ["Père Noël", "Bonjour", "Monsieur Soleil", "Papa Cadeau"],
-        answer: 0
-      },
-      {
-        q: "Loài vật nào là bạn đồng hành kéo xe trượt tuyết cho Ông già Noel?",
-        options: ["Tuần lộc", "Ngựa vằn", "Lạc đà", "Kangaroo"],
-        answer: 0
-      },
-      {
-        q: "Tại sao tuần lộc có thể sống và di chuyển tốt ở vùng băng tuyết Bắc Cực?",
-        options: ["Nhờ bộ lông dày và móng guốc rộng", "Nhờ biết bay lượn", "Nhờ ngủ đông 12 tháng", "Nhờ sống dưới nước"],
-        answer: 0
-      },
-      {
-        q: "Thông điệp nhân văn sâu sắc nhất của lễ Giáng Sinh là gì?",
-        options: ["Hòa bình, yêu thương và sẻ chia", "Tranh giành quà tặng", "Nghỉ học dài ngày", "Mua sắm thật nhiều"],
-        answer: 0
-      },
-      {
-        q: "Loại cây nào có lá kim xanh quanh năm, thường được chọn làm cây thông Noel?",
-        options: ["Cây thông / Cây linh sam", "Cây mai", "Cây đào", "Cây hoa hướng dương"],
-        answer: 0
-      },
-      {
-        q: "Màu xanh lá của cây thông Noel tượng trưng cho điều gì?",
-        options: ["Sự sống vĩnh cửu và hy vọng", "Sự lạnh lẽo", "Mùa thu lá rụng", "Đại dương sâu thẳm"],
-        answer: 0
-      },
-      {
-        q: "Trong bài hát \"We Wish You a Merry Christmas\", mọi người xin gì vào dịp Noel?",
-        options: ["Bánh pudding Giáng Sinh và một năm mới hạnh phúc", "Một chiếc xe đạp", "Một chú chó nhỏ", "Một bông hoa hồng"],
-        answer: 0
-      },
-      {
-        q: "Loại đồ uống nóng ấm áp nào rất được yêu thích bên lò sưởi trong đêm Noel?",
-        options: ["Sô-cô-la nóng / Trà gừng", "Nước đá lạnh", "Sinh tố dưa hấu", "Trà sữa trân châu"],
-        answer: 0
-      },
-      {
-        q: "Những dải đèn nhấp nháy nhiều màu dùng để quấn quanh cây thông gọi là gì?",
-        options: ["Đèn Giáng Sinh (Christmas lights)", "Đèn bàn học", "Đèn pha ô tô", "Đèn pin"],
-        answer: 0
-      },
-      {
-        q: "Theo truyền thuyết, Ông già Noel ghi tên trẻ em ngoan vào đâu?",
-        options: ["Danh sách của Ông già Noel (Nice list)", "Sổ đầu bài", "Báo thiếu nhi", "Cuốn nhật ký du hành"],
-        answer: 0
-      },
-      {
-        q: "Điều gì sẽ xảy ra nếu em bé ngoan treo tất Giáng Sinh trước khi đi ngủ đêm 24/12?",
-        options: ["Nhận được quà và kẹo từ Ông già Noel", "Chiếc tất biến mất", "Trời đổ mưa sao băng", "Tuyết ngừng rơi"],
-        answer: 0
-      }
+      { q: "Ông già Noel thường được gọi là gì trong tiếng Anh?", options: ["Santa Claus", "Father Time", "Easter Bunny", "Jack Frost"], answer: 0 },
+      { q: "Theo truyền thuyết, Ông già Noel sống ở đâu?", options: ["Bắc Cực", "Sa mạc Sahara", "Rừng Amazon", "Đỉnh Everest"], answer: 0 },
+      { q: "Chú tuần lộc nổi tiếng nhất dẫn đầu đoàn xe của Ông già Noel có chiếc mũi màu gì?", options: ["Màu đỏ", "Màu xanh dương", "Màu vàng", "Màu tím"], answer: 0 },
+      { q: "Theo truyền thuyết, Ông già Noel đi phát quà bằng phương tiện gì?", options: ["Xe kéo do tuần lộc kéo", "Tàu hỏa hơi nước", "Thuyền buồm", "Xe đạp bay"], answer: 0 },
+      { q: "Ông già Noel thường chui vào nhà qua đâu để tặng quà cho trẻ em?", options: ["Ống khói", "Cửa sổ mái", "Cống ngầm", "Ban công"], answer: 0 },
+      { q: "Loại cây nào là biểu tượng chính của lễ Giáng Sinh?", options: ["Cây thông Noel", "Cây tre", "Cây phượng", "Cây xương rồng"], answer: 0 },
+      { q: "Ngôi sao đặt trên đỉnh cây thông Noel tượng trưng cho điều gì?", options: ["Ngôi sao Bethlehem", "Mặt trời mùa hè", "Sao Hỏa", "Mặt trăng"], answer: 0 },
+      { q: "Ngày lễ Giáng Sinh được tổ chức vào ngày nào hàng năm?", options: ["25 tháng 12", "1 tháng 1", "24 tháng 11", "15 tháng 10"], answer: 0 },
+      { q: "Trong Kinh Thánh, Chúa Giê-su được sinh ra ở đâu?", options: ["Chuồng ngựa tại Bethlehem", "Cung điện Hoàng gia", "Bệnh viện thành phố", "Bờ biển Galilee"], answer: 0 },
+      { q: "Ai là những vị khách đầu tiên đến thăm Chúa Hài Đồng trong đêm Giáng Sinh?", options: ["Các mục đồng", "Các phi hành gia", "Các võ sĩ", "Các thương nhân"], answer: 0 },
+      { q: "Ba vị vua phương Đông đã mang những lễ vật gì đến dâng Chúa Giê-su?", options: ["Vàng, nhũ hương và mộc dược", "Bạc, ngọc trai và lụa", "Bánh mì, sữa và mật ong", "Trầm hương, gạo và muối"], answer: 0 },
+      { q: "Trước khi được gọi là Santa Claus, nhân vật này có tên gốc là gì?", options: ["Thánh Nicholas", "Thánh Peter", "Thánh Paul", "Thánh George"], answer: 0 },
+      { q: "Thánh Nicholas nguyên là giám mục của thành phố nào?", options: ["Myra", "Roma", "Paris", "Luân Đôn"], answer: 0 },
+      { q: "Hai màu sắc chủ đạo không thể thiếu trong lễ Giáng Sinh là gì?", options: ["Đỏ và xanh lá", "Tím và đen", "Hồng và xám", "Nâu và cam"], answer: 0 },
+      { q: "Bánh quy và sữa để trước lò sưởi trong đêm Noel dành cho ai?", options: ["Ông già Noel", "Chú mèo", "Người tuyết", "Chim cổ đỏ"], answer: 0 },
+      { q: "Loài cây nào thường được dùng làm vòng hoa treo cửa trong dịp Noel?", options: ["Cây nhựa ruồi (Holly)", "Cây chuối", "Cây bàng", "Cây dừa"], answer: 0 },
+      { q: "Quả màu đỏ trên vòng hoa Noel tượng trưng cho điều gì?", options: ["Máu của Chúa Giê-su", "Lửa trại mùa hè", "Quả táo đỏ", "Mặt trời mùa đông"], answer: 0 },
+      { q: "Bài hát nổi tiếng \"Jingle Bells\" nói về hoạt động gì?", options: ["Đi xe trượt tuyết", "Trồng cây mùa xuân", "Bơi thuyền", "Nấu ăn"], answer: 0 },
+      { q: "Tên của chú tuần lộc mũi đỏ trong truyền thuyết là gì?", options: ["Rudolph", "Dasher", "Dancer", "Comet"], answer: 0 },
+      { q: "Theo bài thơ nổi tiếng \"A Visit from St. Nicholas\", đội tuần lộc chính của Ông già Noel gồm mấy con?", options: ["8 con", "4 con", "12 con", "6 con"], answer: 0 },
+      { q: "Món ăn truyền thống trong bữa tiệc Giáng Sinh ở nhiều nước phương Tây là gì?", options: ["Gà tây quay", "Phở bò", "Sushi", "Bánh xèo"], answer: 0 },
+      { q: "Loại kẹo hình gậy được trang trí phổ biến trong dịp Noel có tên là gì?", options: ["Candy cane", "Lollipop", "Chocolate bar", "Marshmallow"], answer: 0 },
+      { q: "Kẹo gậy (Candy cane) truyền thống có hai màu gì?", options: ["Đỏ và trắng", "Xanh và vàng", "Đen và trắng", "Tím và hồng"], answer: 0 },
+      { q: "Tục lệ treo tất (vớ) Giáng Sinh bắt nguồn từ câu chuyện về ai?", options: ["Thánh Nicholas", "Vua Arthur", "Robin Hood", "Nữ hoàng Victoria"], answer: 0 },
+      { q: "Đêm trước ngày Giáng Sinh (24/12) được gọi là gì?", options: ["Đêm Vọng Lễ (Christmas Eve)", "Đêm Giao Thừa", "Đêm Trung Thu", "Đêm Halloween"], answer: 0 },
+      { q: "Từ \"Christmas\" có nguồn gốc từ cụm từ nào?", options: ["Christ's Mass (Lễ của Chúa Ki-tô)", "Winter Snow", "Winter Star", "Cold Morning"], answer: 0 },
+      { q: "Quà Giáng Sinh thường được mọi người đặt ở đâu trong nhà?", options: ["Dưới gốc cây thông Noel", "Trên nóc tủ lạnh", "Trong nhà tắm", "Trên bàn học"], answer: 0 },
+      { q: "Ông già Noel thường mặc bộ trang phục màu gì?", options: ["Đỏ với viền lông trắng", "Xanh lá với viền vàng", "Tím với viền đen", "Xanh dương với viền bạc"], answer: 0 },
+      { q: "Hình ảnh Ông già Noel mặc đồ đỏ trắng phổ biến hiện nay được quảng bá rộng rãi bởi hãng nước ngọt nào?", options: ["Coca-Cola", "Pepsi", "Sprite", "Fanta"], answer: 0 },
+      { q: "Người tuyết (Snowman) thường được làm bằng gì?", options: ["Tuyết", "Cát", "Bông gòn", "Đá cuội"], answer: 0 },
+      { q: "Chiếc mũi của người tuyết thường được làm bằng loại rau củ nào?", options: ["Cà rốt", "Bắp cải", "Khoai tây", "Hành tây"], answer: 0 },
+      { q: "Loài chim nhỏ màu đỏ ngực nào thường xuất hiện trên thiệp Giáng Sinh?", options: ["Chim cổ đỏ (Robin)", "Chim cánh cụt", "Chim đại bàng", "Chim công"], answer: 0 },
+      { q: "Ai là người đã phổ biến việc trang trí cây thông Noel trong hoàng cung nước Anh thế kỷ 19?", options: ["Hoàng tử Albert", "Vua Henry VIII", "Napoleon", "Julius Caesar"], answer: 0 },
+      { q: "Tập quán hát các bài hát Giáng Sinh đi từ nhà này sang nhà khác gọi là gì?", options: ["Hát mừng Giáng Sinh (Carol singing)", "Hát ru", "Hát quan họ", "Hát xẩm"], answer: 0 },
+      { q: "Biểu tượng vòng tròn kết bằng lá xanh và nơ đỏ thường được treo ở đâu trong dịp Noel?", options: ["Trên cánh cửa ra vào", "Dưới gầm giường", "Trong tủ giày", "Sau cánh cửa nhà tắm"], answer: 0 },
+      { q: "Câu nói cửa miệng nổi tiếng của Ông già Noel khi cười là gì?", options: ["Ho Ho Ho", "Ha Ha Ha", "Hi Hi Hi", "He He He"], answer: 0 },
+      { q: "Loại bánh đặc trưng thường được nướng thành hình người trong dịp Giáng Sinh là gì?", options: ["Bánh gừng (Gingerbread)", "Bánh chưng", "Bánh trung thu", "Bánh tiêu"], answer: 0 },
+      { q: "Ngôi nhà làm bằng bánh gừng và kẹo ngọt trong dịp Noel được gọi là gì?", options: ["Ngôi nhà bánh gừng (Gingerbread house)", "Lâu đài kẹo bông", "Nhà bánh mì", "Nhà sô-cô-la"], answer: 0 },
+      { q: "Ngày 26 tháng 12 (ngay sau Giáng Sinh) được gọi là ngày gì ở nhiều nước?", options: ["Boxing Day (Ngày tặng quà)", "Black Friday", "Cyber Monday", "April Fool"], answer: 0 },
+      { q: "Ở Việt Nam, lễ Giáng Sinh còn được gọi thân thuộc bằng tên nào?", options: ["Lễ Noel", "Lễ Vu Lan", "Lễ Thanh Minh", "Lễ Đoan Ngọ"], answer: 0 },
+      { q: "Những chiếc chuông nhỏ rung vang trong dịp Noel tượng trưng cho điều gì?", options: ["Niềm vui và sự loan báo Tin Lành", "Sự sợ hãi", "Mùa thu hoạch", "Giờ đi ngủ"], answer: 0 },
+      { q: "Loại quả khô nào thường được dùng để trang trí cùng cây thông và vòng hoa Noel?", options: ["Quả thông", "Quả dừa", "Quả bí ngô", "Quả dưa hấu"], answer: 0 },
+      { q: "Ánh sáng nến trong đêm Giáng Sinh tượng trưng cho điều gì?", options: ["Hy vọng và ánh sáng của Chúa Giê-su", "Bóng tối mùa đông", "Sức nóng mùa hè", "Sự giàu có"], answer: 0 },
+      { q: "Quốc gia nào nổi tiếng với những khu chợ Giáng Sinh lâu đời và lớn nhất châu Âu?", options: ["Đức", "Ai Cập", "Ấn Độ", "Brazil"], answer: 0 },
+      { q: "Trong tiếng Pháp, Ông già Noel được gọi là gì?", options: ["Père Noël", "Bonjour", "Monsieur Soleil", "Papa Cadeau"], answer: 0 },
+      { q: "Loài vật nào là bạn đồng hành kéo xe trượt tuyết cho Ông già Noel?", options: ["Tuần lộc", "Ngựa vằn", "Lạc đà", "Kangaroo"], answer: 0 },
+      { q: "Tại sao tuần lộc có thể sống và di chuyển tốt ở vùng băng tuyết Bắc Cực?", options: ["Nhờ bộ lông dày và móng guốc rộng", "Nhờ biết bay lượn", "Nhờ ngủ đông 12 tháng", "Nhờ sống dưới nước"], answer: 0 },
+      { q: "Thông điệp nhân văn sâu sắc nhất của lễ Giáng Sinh là gì?", options: ["Hòa bình, yêu thương và sẻ chia", "Tranh giành quà tặng", "Nghỉ học dài ngày", "Mua sắm thật nhiều"], answer: 0 },
+      { q: "Loại cây nào có lá kim xanh quanh năm, thường được chọn làm cây thông Noel?", options: ["Cây thông / Cây linh sam", "Cây mai", "Cây đào", "Cây hoa hướng dương"], answer: 0 },
+      { q: "Màu xanh lá của cây thông Noel tượng trưng cho điều gì?", options: ["Sự sống vĩnh cửu và hy vọng", "Sự lạnh lẽo", "Mùa thu lá rụng", "Đại dương sâu thẳm"], answer: 0 },
+      { q: "Trong bài hát \"We Wish You a Merry Christmas\", mọi người xin gì vào dịp Noel?", options: ["Bánh pudding Giáng Sinh và một năm mới hạnh phúc", "Một chiếc xe đạp", "Một chú chó nhỏ", "Một bông hoa hồng"], answer: 0 },
+      { q: "Loại đồ uống nóng ấm áp nào rất được yêu thích bên lò sưởi trong đêm Noel?", options: ["Sô-cô-la nóng / Trà gừng", "Nước đá lạnh", "Sinh tố dưa hấu", "Trà sữa trân châu"], answer: 0 },
+      { q: "Những dải đèn nhấp nháy nhiều màu dùng để quấn quanh cây thông gọi là gì?", options: ["Đèn Giáng Sinh (Christmas lights)", "Đèn bàn học", "Đèn pha ô tô", "Đèn pin"], answer: 0 },
+      { q: "Theo truyền thuyết, Ông già Noel ghi tên trẻ em ngoan vào đâu?", options: ["Danh sách của Ông già Noel (Nice list)", "Sổ đầu bài", "Báo thiếu nhi", "Cuốn nhật ký du hành"], answer: 0 },
+      { q: "Điều gì sẽ xảy ra nếu em bé ngoan treo tất Giáng Sinh trước khi đi ngủ đêm 24/12?", options: ["Nhận được quà và kẹo từ Ông già Noel", "Chiếc tất biến mất", "Trời đổ mưa sao băng", "Tuyết ngừng rơi"], answer: 0 }
     ];
 
     /* ==========================================================================
-       4. TRẠNG THÁI GAME & KHỞI TẠO
+       4. STATE
        ========================================================================== */
     const state = {
       pickedIndices: [],
@@ -1463,12 +1150,12 @@
       soundEnabled: true,
       musicEnabled: true,
       musicVolume: 0.65,
-      ncsMode: "auto", // 'auto' | 'file' | 'synth'
+      ncsMode: "auto",
       audioCtx: null,
-      processingAnswer: false
+      processingAnswer: false,
+      resolvedAssets: { ...ASSETS }
     };
 
-    // DOM Elements
     const bgLayer = document.getElementById("bgLayer");
     const headerStar = document.getElementById("headerStar");
     const treeImg = document.getElementById("treeImg");
@@ -1512,7 +1199,6 @@
     const musicVolLabel = document.getElementById("musicVolLabel");
     const ncsUrlInput = document.getElementById("ncsUrlInput");
     const btnApplyNcs = document.getElementById("btnApplyNcs");
-    const btnUseLocalNcs = document.getElementById("btnUseLocalNcs");
     const btnUseSynthNcs = document.getElementById("btnUseSynthNcs");
     const closeSoundBtn = document.getElementById("closeSoundBtn");
     const btnCloseSoundBottom = document.getElementById("btnCloseSoundBottom");
@@ -1520,85 +1206,239 @@
     const ncsAudio = document.getElementById("ncsAudio");
 
     /* ==========================================================================
-       5. XỬ LÝ ẢNH & LOẠI BỎ NỀN TRẮNG AN TOÀN
+       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ VÀ audio/ TRÊN GITHUB PAGES
        ========================================================================== */
-    function cleanImageSrc(src, callback) {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = function () {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const data = imgData.data;
-          const w = canvas.width;
-          const h = canvas.height;
+    async function autoDetectGitHubAssets() {
+      const host = window.location.hostname;
+      if (!host.endsWith("github.io")) return;
 
-          const visited = new Uint8Array(w * h);
-          const queue = [];
-          const pushIfWhite = (x, y) => {
-            const idx = y * w + x;
-            if (visited[idx]) return;
-            const p = idx * 4;
-            if (data[p] > 238 && data[p + 1] > 238 && data[p + 2] > 238) {
-              visited[idx] = 1;
-              queue.push(idx);
+      const owner = host.split(".")[0];
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const repo = pathParts[0];
+      if (!owner || !repo) return;
+
+      try {
+        // Quét thư mục ảnh: thử cả "image" và "images"
+        let imgFiles = [];
+        for (const folder of ["image", "images"]) {
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
+          if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list) && list.length > 0) {
+              imgFiles = list.filter(f => f.type === "file" && /\.(png|jpg|jpeg|webp|gif|svg)$/i.test(f.name));
+              if (imgFiles.length > 0) break;
             }
+          }
+        }
+
+        if (imgFiles.length > 0) {
+          // Tạo danh sách tên file
+          const names = imgFiles.map(f => ({ name: f.name, url: f.download_url, lower: f.name.toLowerCase() }));
+
+          const findMatch = (keywords, exclude = []) => {
+            // 1. Khớp theo từ khóa tên file
+            for (const item of names) {
+              if (exclude.some(ex => item.lower.includes(ex))) continue;
+              if (keywords.some(k => item.lower.includes(k))) return item.url;
+            }
+            return null;
           };
 
-          for (let x = 0; x < w; x++) {
-            pushIfWhite(x, 0);
-            pushIfWhite(x, h - 1);
-          }
-          for (let y = 0; y < h; y++) {
-            pushIfWhite(0, y);
-            pushIfWhite(w - 1, y);
+          const matchMap = {
+            background: findMatch(["background", "bg", "nen", "village", "landscape", "scene", "town"]),
+            tree: findMatch(["tree", "thong", "noel", "cay"], ["trunk", "bare"]),
+            gift: findMatch(["gift", "qua", "box", "present", "hop"]),
+            starBurst: findMatch(["star", "burst", "sao", "sun", "glow"]),
+            ornament: findMatch(["ornament", "chau", "ball", "bauble", "bong"]),
+            ribbon: findMatch(["ribbon", "ruy", "bang", "line", "rope"]),
+            santaWave: findMatch(["wave", "vay", "santa_wave", "single"]),
+            santaGoldSheet: findMatch(["gold", "vang", "ingot", "kim"]),
+            santaRunSheet: findMatch(["run", "chay", "dash", "move"]),
+            snowflake: findMatch(["snowflake", "tuyet", "flake", "ice"]),
+            trunk: findMatch(["trunk", "than", "canh", "branch", "bare"])
+          };
+
+          Object.keys(matchMap).forEach(k => {
+            if (matchMap[k]) state.resolvedAssets[k] = matchMap[k];
+          });
+
+          // Fallback cho santa nếu chưa khớp: nếu có file chứa "santa" chưa gán
+          if (!matchMap.santaWave) {
+            const santaFiles = names.filter(n => n.lower.includes("santa") || n.lower.includes("onggia"));
+            if (santaFiles.length >= 1) state.resolvedAssets.santaWave = santaFiles[0].url;
+            if (santaFiles.length >= 2) state.resolvedAssets.santaGoldSheet = santaFiles[1].url;
+            if (santaFiles.length >= 3) state.resolvedAssets.santaRunSheet = santaFiles[2].url;
           }
 
-          while (queue.length > 0) {
-            const idx = queue.pop();
-            const p = idx * 4;
-            data[p + 3] = 0;
-            const cx = idx % w;
-            const cy = Math.floor(idx / w);
-            if (cx > 0) pushIfWhite(cx - 1, cy);
-            if (cx < w - 1) pushIfWhite(cx + 1, cy);
-            if (cy > 0) pushIfWhite(cx, cy - 1);
-            if (cy < h - 1) pushIfWhite(cx, cy + 1);
+          // Fallback theo thứ tự nếu file đặt tên số (1.png, 2.png...) và chưa tìm thấy
+          if (!matchMap.background && imgFiles.length >= 10) {
+            // File rộng nhất thường là background
+            let maxRatio = 0, bestUrl = null;
+            await Promise.all(imgFiles.map(file => new Promise(resolve => {
+              const im = new Image();
+              im.onload = () => {
+                const ratio = im.naturalWidth / (im.naturalHeight || 1);
+                if (ratio > maxRatio) {
+                  maxRatio = ratio;
+                  bestUrl = file.download_url;
+                }
+                resolve();
+              };
+              im.onerror = resolve;
+              im.src = file.download_url;
+            })));
+            if (bestUrl && maxRatio > 1.35) {
+              state.resolvedAssets.background = bestUrl;
+            }
           }
-
-          ctx.putImageData(imgData, 0, 0);
-          callback(canvas.toDataURL("image/png"));
-        } catch (e) {
-          callback(src);
         }
-      };
-      img.onerror = function () {
-        callback(src);
-      };
-      img.src = src;
+
+        // Quét thư mục audio/
+        for (const folder of ["audio", "music", "sound"]) {
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
+          if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+              const audioFile = list.find(f => f.type === "file" && /\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name));
+              if (audioFile) {
+                MUSIC_CONFIG.localFile = audioFile.download_url;
+                break;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Không quét được GitHub API, dùng đường dẫn mặc định:", e);
+      }
     }
 
-    function initAssets() {
-      bgLayer.style.backgroundImage = `url("${ASSETS.background}")`;
+    // Nếu ảnh lỗi, thử tự động đổi đuôi .png <-> .jpg <-> .webp và image/ <-> images/
+    function buildCandidateUrls(basePath) {
+      const candidates = [basePath];
+      const baseNoExt = basePath.replace(/\.(png|jpg|jpeg|webp)$/i, "");
+      const exts = [".png", ".jpg", ".jpeg", ".webp"];
+      const folders = ["image/", "images/"];
 
-      cleanImageSrc(ASSETS.tree, (cleanTree) => {
+      folders.forEach(folder => {
+        exts.forEach(ext => {
+          const fileName = baseNoExt.split("/").pop();
+          const url = folder + fileName + ext;
+          if (!candidates.includes(url)) candidates.push(url);
+        });
+      });
+      return candidates;
+    }
+
+    function loadImageWithFallback(primarySrc, callback) {
+      const candidates = buildCandidateUrls(primarySrc);
+      let idx = 0;
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          callback(primarySrc);
+          return;
+        }
+        const url = candidates[idx++];
+        const img = new Image();
+        img.onload = () => {
+          // Tách nền trắng nếu cùng origin hoặc CORS cho phép
+          cleanImageSrcFromElement(img, url, callback);
+        };
+        img.onerror = () => {
+          tryNext();
+        };
+        img.src = url;
+      }
+      tryNext();
+    }
+
+    function cleanImageSrcFromElement(img, srcUrl, callback) {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const visited = new Uint8Array(w * h);
+        const queue = [];
+        const pushIfWhite = (x, y) => {
+          const idx = y * w + x;
+          if (visited[idx]) return;
+          const p = idx * 4;
+          if (data[p] > 236 && data[p + 1] > 236 && data[p + 2] > 236) {
+            visited[idx] = 1;
+            queue.push(idx);
+          }
+        };
+
+        for (let x = 0; x < w; x++) {
+          pushIfWhite(x, 0);
+          pushIfWhite(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          pushIfWhite(0, y);
+          pushIfWhite(w - 1, y);
+        }
+
+        while (queue.length > 0) {
+          const idx = queue.pop();
+          const p = idx * 4;
+          data[p + 3] = 0;
+          const cx = idx % w;
+          const cy = Math.floor(idx / w);
+          if (cx > 0) pushIfWhite(cx - 1, cy);
+          if (cx < w - 1) pushIfWhite(cx + 1, cy);
+          if (cy > 0) pushIfWhite(cx, cy - 1);
+          if (cy < h - 1) pushIfWhite(cx, cy + 1);
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        callback(canvas.toDataURL("image/png"));
+      } catch (e) {
+        callback(srcUrl);
+      }
+    }
+
+    function cleanImageSrc(src, callback) {
+      loadImageWithFallback(src, callback);
+    }
+
+    async function initAssets() {
+      await autoDetectGitHubAssets();
+
+      // Background
+      const bgUrl = state.resolvedAssets.background;
+      bgLayer.style.backgroundImage = `url("${bgUrl}")`;
+
+      // Thử nạp background nếu ảnh rộng khác tên
+      cleanImageSrc(bgUrl, (cleanBg) => {
+        if (cleanBg && cleanBg.startsWith("data:image")) {
+          bgLayer.style.backgroundImage = `url("${cleanBg}")`;
+        }
+      });
+
+      // Tree & Star
+      cleanImageSrc(state.resolvedAssets.tree, (cleanTree) => {
         treeImg.src = cleanTree;
       });
-      cleanImageSrc(ASSETS.starBurst, (cleanStar) => {
+      cleanImageSrc(state.resolvedAssets.starBurst, (cleanStar) => {
         headerStar.src = cleanStar;
         topStarGlow.src = cleanStar;
       });
 
-      cleanImageSrc(ASSETS.gift, (cleanGift) => {
+      // Gift
+      cleanImageSrc(state.resolvedAssets.gift, (cleanGift) => {
         revealGiftLeft.src = cleanGift;
         revealGiftRight.src = cleanGift;
       });
 
-      cleanImageSrc(ASSETS.santaWave, (cleanSanta) => {
+      // Santa Wave
+      cleanImageSrc(state.resolvedAssets.santaWave, (cleanSanta) => {
         santaSprite.style.backgroundImage = `url("${cleanSanta}")`;
         santaSprite.style.backgroundSize = "contain";
         santaSprite.style.backgroundPosition = "center";
@@ -1625,7 +1465,7 @@
         img.style.left = pos.left;
         img.style.top = pos.top;
         img.style.transform = `translate(-50%, -50%) scale(${pos.scale})`;
-        cleanImageSrc(idx % 2 === 0 ? ASSETS.ornament : ASSETS.gift, (cleaned) => {
+        cleanImageSrc(idx % 2 === 0 ? state.resolvedAssets.ornament : state.resolvedAssets.gift, (cleaned) => {
           img.src = cleaned;
         });
         treeArea.appendChild(img);
@@ -1633,7 +1473,7 @@
     }
 
     /* ==========================================================================
-       6. KHỞI TẠO 39 THẺ TÊN TRÊN CÂY THÔNG (7 TẦNG: 1-3-5-5-7-9-9 = 39)
+       6. 39 THẺ TÊN TRÊN CÂY THÔNG
        ========================================================================== */
     const TIER_LAYOUT = [
       [{ x: 50, y: 16.5 }],
@@ -1652,9 +1492,7 @@
       cardElements = [];
 
       const coords = [];
-      TIER_LAYOUT.forEach((tier) => {
-        tier.forEach((pt) => coords.push(pt));
-      });
+      TIER_LAYOUT.forEach(tier => tier.forEach(pt => coords.push(pt)));
 
       STUDENTS.forEach((fullName, index) => {
         const pos = coords[index];
@@ -1672,14 +1510,12 @@
     }
 
     /* ==========================================================================
-       7. HỆ THỐNG ÂM THANH SFX + NCS MUSIC MANAGER (HỖ TRỢ MP3 & EDM SYNTH)
+       7. ÂM THANH SFX & NCS MUSIC
        ========================================================================== */
     function getAudioContext() {
       if (!state.audioCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          state.audioCtx = new AudioCtx();
-        }
+        if (AudioCtx) state.audioCtx = new AudioCtx();
       }
       if (state.audioCtx && state.audioCtx.state === "suspended") {
         state.audioCtx.resume();
@@ -1725,7 +1561,6 @@
       playTone(247, 0.32, "sawtooth", 0.12, 0.18);
     }
 
-    /* --- NCS Music Manager: Phát file NCS MP3 hoặc NCS-style EDM Synth --- */
     const ncsManager = {
       usingExternalAudio: false,
       synthTimer: null,
@@ -1734,7 +1569,6 @@
       activeSourceUrl: "",
 
       init() {
-        // Khôi phục cấu hình từ localStorage nếu có
         try {
           const savedUrl = localStorage.getItem("xmas6h_ncs_url");
           const savedVol = localStorage.getItem("xmas6h_ncs_vol");
@@ -1756,7 +1590,6 @@
         musicVolLabel.textContent = `${Math.round(state.musicVolume * 100)}%`;
         ncsAudio.volume = state.musicVolume;
 
-        // Gắn sự kiện lỗi nếu file MP3 không tồn tại -> tự chuyển sang Synth nội bộ
         ncsAudio.addEventListener("error", () => {
           if (ncsManager.usingExternalAudio) {
             ncsManager.usingExternalAudio = false;
@@ -1795,19 +1628,16 @@
         }
         ncsAudio.volume = state.musicVolume;
 
-        if (state.ncsMode === "file" || state.ncsMode === "auto") {
-          const playPromise = ncsAudio.play();
-          if (playPromise && typeof playPromise.then === "function") {
-            playPromise.then(() => {
-              this.usingExternalAudio = true;
-              this.stopSynthNcs();
-            }).catch(() => {
-              // Nếu không tìm thấy file audio/ncs.mp3 -> dùng NCS EDM Synth nội bộ
-              if (!this.usingExternalAudio) {
-                this.startSynthNcs();
-              }
-            });
-          }
+        const playPromise = ncsAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            this.usingExternalAudio = true;
+            this.stopSynthNcs();
+          }).catch(() => {
+            if (!this.usingExternalAudio) {
+              this.startSynthNcs();
+            }
+          });
         }
       },
 
@@ -1819,11 +1649,9 @@
       startSynthNcs() {
         if (!state.musicEnabled) return;
         const ctx = getAudioContext();
-        if (!ctx) return;
-        if (this.synthTimer) return;
+        if (!ctx || this.synthTimer) return;
 
-        // Chuỗi hợp âm & giai điệu EDM phong cách NCS (Am - F - C - G), 128 BPM
-        const bassNotes = [110.0, 87.31, 130.81, 98.0]; // A2, F2, C3, G2
+        const bassNotes = [110.0, 87.31, 130.81, 98.0];
         const leadPattern = [
           440.0, 523.25, 659.25, 523.25,
           349.23, 440.0, 523.25, 440.0,
@@ -1832,17 +1660,16 @@
         ];
 
         this.synthStep = 0;
-        const stepTimeMs = (60 / this.synthBpm / 4) * 1000; // Nốt móc đơn kép
+        const stepTimeMs = (60 / this.synthBpm / 4) * 1000;
 
         this.synthTimer = setInterval(() => {
-          if (!state.musicEnabled || state.ncsMode !== "synth" && this.usingExternalAudio) return;
+          if (!state.musicEnabled) return;
           const c = getAudioContext();
           if (!c) return;
           const now = c.currentTime;
           const step = this.synthStep % 16;
           const bar = Math.floor(this.synthStep / 16) % 4;
 
-          // Sidechain pad + bass
           if (step % 4 === 0) {
             const bassFreq = bassNotes[bar];
             const osc = c.createOscillator();
@@ -1856,7 +1683,6 @@
             osc.stop(now + 0.24);
           }
 
-          // Kick EDM 4/4
           if (step % 4 === 0) {
             const kick = c.createOscillator();
             const kg = c.createGain();
@@ -1869,7 +1695,6 @@
             kick.stop(now + 0.12);
           }
 
-          // Pluck lead melody (NCS Future Bass / Christmas EDM)
           if (step % 2 === 0) {
             const note = leadPattern[step];
             const osc = c.createOscillator();
@@ -1909,14 +1734,12 @@
         this.activeSourceUrl = "";
         this.usingExternalAudio = false;
         this.stopSynthNcs();
-        if (state.musicEnabled) {
-          this.ensurePlaying();
-        }
+        if (state.musicEnabled) this.ensurePlaying();
       }
     };
 
     /* ==========================================================================
-       8. HIỆU ỨNG TUYẾT RƠI (CANVAS) & PHÁO GIẤY (CONFETTI)
+       8. TUYẾT RƠI & PHÁO GIẤY
        ========================================================================== */
     const snowCanvas = document.getElementById("snowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
@@ -1927,8 +1750,8 @@
     let snowflakeImg = new Image();
     let snowImgLoaded = false;
 
-    snowflakeImg.onload = () => {
-      cleanImageSrc(ASSETS.snowflake, (cleaned) => {
+    function loadSnowflakeImg() {
+      cleanImageSrc(state.resolvedAssets.snowflake, (cleaned) => {
         const tmp = new Image();
         tmp.onload = () => {
           snowflakeImg = tmp;
@@ -1936,8 +1759,7 @@
         };
         tmp.src = cleaned;
       });
-    };
-    snowflakeImg.src = ASSETS.snowflake;
+    }
 
     function resizeCanvases() {
       snowCanvas.width = window.innerWidth;
@@ -2056,12 +1878,12 @@
     }
 
     /* ==========================================================================
-       9. HIỆU ỨNG ÔNG GIÀ NOEL
+       9. ÔNG GIÀ NOEL SPRITE
        ========================================================================== */
     let santaFrameTimer = null;
 
     function setSantaPose(type, frameIndex = 0) {
-      const sheetSrc = type === "run" ? ASSETS.santaRunSheet : ASSETS.santaGoldSheet;
+      const sheetSrc = type === "run" ? state.resolvedAssets.santaRunSheet : state.resolvedAssets.santaGoldSheet;
       const posPercent = frameIndex === 0 ? "0%" : frameIndex === 1 ? "50%" : "100%";
 
       cleanImageSrc(sheetSrc, (cleaned) => {
@@ -2099,7 +1921,7 @@
         clearInterval(santaFrameTimer);
         santaFrameTimer = null;
       }
-      cleanImageSrc(ASSETS.santaWave, (cleaned) => {
+      cleanImageSrc(state.resolvedAssets.santaWave, (cleaned) => {
         santaSprite.style.backgroundImage = `url("${cleaned}")`;
         santaSprite.style.backgroundSize = "contain";
         santaSprite.style.backgroundPosition = "center";
@@ -2107,7 +1929,7 @@
     }
 
     /* ==========================================================================
-       10. KHỞI TẠO LƯỢT CHƠI & CẬP NHẬT GIAO DIỆN
+       10. KHỞI TẠO LƯỢT CHƠI
        ========================================================================== */
     function initGameState(resetScores = true) {
       state.pickedIndices = [];
@@ -2153,14 +1975,12 @@
     function updateStartButtonLabel() {
       if (state.pickedIndices.length >= 39) {
         btnStart.textContent = "BẮT ĐẦU LƯỢT MỚI (39 HỌC SINH)";
-        btnStart.disabled = false;
-      } else if (state.pickedIndices.length > 0 && state.remainingIndices.length < 39 && !state.isDrawing) {
+      } else if (state.pickedIndices.length > 0 && !state.isDrawing) {
         btnStart.textContent = `BẮT ĐẦU BỐC TÊN (CÒN ${state.remainingIndices.length})`;
-        btnStart.disabled = false;
       } else {
         btnStart.textContent = "BẮT ĐẦU BỐC TÊN";
-        btnStart.disabled = false;
       }
+      btnStart.disabled = false;
     }
 
     function showToast(msg, duration = 2400) {
@@ -2173,12 +1993,11 @@
     }
 
     /* ==========================================================================
-       11. CƠ CHẾ BỐC TÊN NGẪU NHIÊN CÔNG BẰNG & HIỆU ỨNG
+       11. BỐC TÊN
        ========================================================================== */
     function startDrawProcess() {
       if (state.isDrawing) return;
 
-      // Kích hoạt nhạc NCS ngay khi người chơi tương tác
       getAudioContext();
       ncsManager.ensurePlaying();
 
@@ -2299,7 +2118,7 @@
     }
 
     /* ==========================================================================
-       12. MODAL CÔNG BỐ TÊN & CHUYỂN SANG CÂU HỎI
+       12. MODAL CÔNG BỐ & CÂU HỎI
        ========================================================================== */
     function showRevealModal(studentIndex) {
       revealName.textContent = STUDENTS[studentIndex];
@@ -2353,7 +2172,7 @@
     }
 
     /* ==========================================================================
-       13. CHẤM ĐIỂM & PHẢN HỒI ĐÚNG / SAI
+       13. CHẤM ĐIỂM
        ========================================================================== */
     function handleAnswerSelect(selectedIdx, clickedBtn) {
       if (state.processingAnswer || !state.currentQuestion) return;
@@ -2391,12 +2210,7 @@
 
       closeQuestionBtn.style.display = "none";
       btnContinue.style.display = "inline-flex";
-
-      if (state.pickedIndices.length >= 39) {
-        btnContinue.textContent = "HOÀN THÀNH LƯỢT CHƠI";
-      } else {
-        btnContinue.textContent = "TIẾP TỤC BỐC TÊN";
-      }
+      btnContinue.textContent = state.pickedIndices.length >= 39 ? "HOÀN THÀNH LƯỢT CHƠI" : "TIẾP TỤC BỐC TÊN";
     }
 
     btnContinue.addEventListener("click", () => {
@@ -2404,7 +2218,6 @@
       questionModal.classList.remove("show");
       state.isDrawing = false;
       state.processingAnswer = false;
-
       resetSantaIdle();
 
       if (state.pickedIndices.length >= 39) {
@@ -2428,7 +2241,7 @@
     });
 
     /* ==========================================================================
-       14. BẢNG ĐIỂM 39 HỌC SINH
+       14. BẢNG ĐIỂM
        ========================================================================== */
     function updateScoreTable() {
       scoreTableBody.innerHTML = "";
@@ -2454,27 +2267,17 @@
       updateScoreTable();
       scoreModal.classList.add("show");
     });
-
-    closeScoreBtn.addEventListener("click", () => {
-      playClickSound();
-      scoreModal.classList.remove("show");
-    });
-
-    btnCloseScoreBottom.addEventListener("click", () => {
-      playClickSound();
-      scoreModal.classList.remove("show");
-    });
+    closeScoreBtn.addEventListener("click", () => { playClickSound(); scoreModal.classList.remove("show"); });
+    btnCloseScoreBottom.addEventListener("click", () => { playClickSound(); scoreModal.classList.remove("show"); });
 
     /* ==========================================================================
-       15. CÀI ĐẶT ÂM THANH SFX & NHẠC NCS
+       15. CÀI ĐẶT ÂM THANH
        ========================================================================== */
     function syncSoundUI() {
       soundToggle.classList.toggle("on", state.soundEnabled);
       soundToggle.setAttribute("aria-checked", String(state.soundEnabled));
-
       musicToggle.classList.toggle("on", state.musicEnabled);
       musicToggle.setAttribute("aria-checked", String(state.musicEnabled));
-
       btnSound.textContent = `CÀI ĐẶT ÂM THANH (${state.musicEnabled ? "NCS ON" : "OFF"})`;
     }
 
@@ -2502,25 +2305,9 @@
 
     btnApplyNcs.addEventListener("click", () => {
       playClickSound();
-      const url = ncsUrlInput.value.trim();
       state.ncsMode = "auto";
-      ncsManager.setCustomUrl(url);
+      ncsManager.setCustomUrl(ncsUrlInput.value.trim());
       showToast("Đã áp dụng nguồn nhạc NCS mới!");
-    });
-
-    btnUseLocalNcs.addEventListener("click", () => {
-      playClickSound();
-      state.ncsMode = "file";
-      MUSIC_CONFIG.customUrl = "";
-      ncsUrlInput.value = MUSIC_CONFIG.localFile;
-      try {
-        localStorage.setItem("xmas6h_ncs_mode", "file");
-        localStorage.removeItem("xmas6h_ncs_url");
-      } catch (e) {}
-      ncsManager.activeSourceUrl = "";
-      ncsManager.stopSynthNcs();
-      ncsManager.ensurePlaying();
-      showToast("Đang phát file nhạc NCS: audio/ncs.mp3");
     });
 
     btnUseSynthNcs.addEventListener("click", () => {
@@ -2537,36 +2324,24 @@
       syncSoundUI();
       soundModal.classList.add("show");
     });
+    closeSoundBtn.addEventListener("click", () => { playClickSound(); soundModal.classList.remove("show"); });
+    btnCloseSoundBottom.addEventListener("click", () => { playClickSound(); soundModal.classList.remove("show"); });
 
-    closeSoundBtn.addEventListener("click", () => {
-      playClickSound();
-      soundModal.classList.remove("show");
-    });
+    btnStart.addEventListener("click", startDrawProcess);
 
-    btnCloseSoundBottom.addEventListener("click", () => {
-      playClickSound();
-      soundModal.classList.remove("show");
-    });
-
-    btnStart.addEventListener("click", () => {
-      startDrawProcess();
-    });
-
-    scoreModal.addEventListener("click", (e) => {
-      if (e.target === scoreModal) scoreModal.classList.remove("show");
-    });
-    soundModal.addEventListener("click", (e) => {
-      if (e.target === soundModal) soundModal.classList.remove("show");
-    });
+    scoreModal.addEventListener("click", (e) => { if (e.target === scoreModal) scoreModal.classList.remove("show"); });
+    soundModal.addEventListener("click", (e) => { if (e.target === soundModal) soundModal.classList.remove("show"); });
 
     /* ==========================================================================
-       16. KHỞI CHẠY GAME
+       16. KHỞI CHẠY
        ========================================================================== */
-    window.addEventListener("DOMContentLoaded", () => {
-      initAssets();
+    window.addEventListener("DOMContentLoaded", async () => {
       buildTreeCards();
       initGameState(true);
       updateScoreTable();
+
+      await initAssets();
+      loadSnowflakeImg();
       ncsManager.init();
       syncSoundUI();
     });
