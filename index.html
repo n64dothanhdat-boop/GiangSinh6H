@@ -728,11 +728,35 @@
       align-items: center;
       justify-content: space-between;
       background: rgba(0, 0, 0, 0.35);
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
       border: 1px solid rgba(247, 183, 49, 0.35);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ncs-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ncs-input-row input[type="text"] {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(247, 183, 49, 0.55);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      user-select: text;
+    }
+
+    input[type="range"] {
+      accent-color: #f7b731;
+      cursor: pointer;
     }
 
     .toggle-switch {
@@ -801,6 +825,9 @@
   <div id="bgOverlay"></div>
   <canvas id="snowCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
+
+  <!-- Trình phát nhạc local trong thư mục audio/ -->
+  <audio id="bgMusic" loop preload="auto"></audio>
 
   <div id="app">
     <header>
@@ -918,9 +945,9 @@
     </div>
   </div>
 
-  <!-- SOUND SETTINGS MODAL (SFX ONLY) -->
+  <!-- SOUND SETTINGS MODAL (LOCAL AUDIO + SFX) -->
   <div id="soundModal" class="modal-backdrop">
-    <div class="modal-box" style="width:min(92vw, 460px);">
+    <div class="modal-box" style="width:min(94vw, 500px);">
       <div class="modal-header">
         <div class="modal-title">CÀI ĐẶT ÂM THANH</div>
         <button id="closeSoundBtn" class="close-btn">✕</button>
@@ -929,12 +956,38 @@
       <div class="sound-row">
         <div>
           <div style="font-weight:800; color:#ffe57f;">Hiệu ứng âm thanh (SFX)</div>
-          <div style="font-size:0.82rem; color:#b7d9c4;">Âm thanh bốc tên, đúng/sai, pháo giấy</div>
+          <div style="font-size:0.8rem; color:#b7d9c4;">Bốc tên, đúng/sai, pháo giấy</div>
         </div>
         <div id="soundToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
       </div>
 
-      <div class="modal-actions">
+      <div class="sound-row">
+        <div>
+          <div style="font-weight:800; color:#ffe57f;">Nhạc nền local (thư mục audio/)</div>
+          <div style="font-size:0.8rem; color:#b7d9c4;">Tự động phát file nhạc bạn tải lên</div>
+        </div>
+        <div id="musicToggle" class="toggle-switch on" role="switch" aria-checked="true"></div>
+      </div>
+
+      <div class="sound-row" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:800; color:#ffe57f; font-size:0.9rem;">Âm lượng nhạc nền</span>
+          <span id="musicVolLabel" style="font-weight:800; color:#fff; font-size:0.85rem;">70%</span>
+        </div>
+        <input id="musicVolumeSlider" type="range" min="0" max="100" value="70" style="width:100%; margin-top:6px;" />
+      </div>
+
+      <div class="sound-row" style="flex-direction:column; align-items:stretch;">
+        <div style="font-weight:800; color:#ffe57f; font-size:0.88rem;">
+          File nhạc đang dùng trong thư mục <code>audio/</code>
+        </div>
+        <div class="ncs-input-row">
+          <input id="audioUrlInput" type="text" placeholder="audio/ten-file.mp3" />
+          <button id="btnApplyAudio" class="btn btn-gold" style="padding:8px 14px;">ÁP DỤNG</button>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top:4px;">
         <button id="btnCloseSoundBottom" class="btn btn-gold">HOÀN TẤT</button>
       </div>
     </div>
@@ -942,7 +995,7 @@
 
   <script>
     /* ==========================================================================
-       1. CẤU HÌNH TÀI NGUYÊN ẢNH (TỰ ĐỘNG KHỚP THƯ MỤC image/ TRÊN GITHUB)
+       1. CẤU HÌNH TÀI NGUYÊN ẢNH & NHẠC LOCAL
        ========================================================================== */
     const ASSETS = {
       background: "image/background.png",
@@ -956,6 +1009,13 @@
       santaRunSheet: "image/santa_run.png",
       snowflake: "image/snowflake.png",
       trunk: "image/trunk.png"
+    };
+
+    // Mặc định tìm file nhạc local trong thư mục audio/
+    const LOCAL_AUDIO_CONFIG = {
+      defaultFile: "audio/ncs.mp3",
+      currentSrc: "audio/ncs.mp3",
+      volume: 0.70
     };
 
     /* ==========================================================================
@@ -1076,6 +1136,7 @@
       stats: {},
       isDrawing: false,
       soundEnabled: true,
+      musicEnabled: true,
       audioCtx: null,
       processingAnswer: false,
       resolvedAssets: { ...ASSETS }
@@ -1119,11 +1180,18 @@
 
     const soundModal = document.getElementById("soundModal");
     const soundToggle = document.getElementById("soundToggle");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicVolumeSlider = document.getElementById("musicVolumeSlider");
+    const musicVolLabel = document.getElementById("musicVolLabel");
+    const audioUrlInput = document.getElementById("audioUrlInput");
+    const btnApplyAudio = document.getElementById("btnApplyAudio");
     const closeSoundBtn = document.getElementById("closeSoundBtn");
     const btnCloseSoundBottom = document.getElementById("btnCloseSoundBottom");
 
+    const bgMusic = document.getElementById("bgMusic");
+
     /* ==========================================================================
-       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ TRÊN GITHUB
+       5. TỰ ĐỘNG QUÉT THƯ MỤC image/ VÀ audio/ TRÊN GITHUB
        ========================================================================== */
     async function autoDetectGitHubAssets() {
       const host = window.location.hostname;
@@ -1135,6 +1203,7 @@
       if (!owner || !repo) return;
 
       try {
+        // 1. Quét thư mục ảnh: image hoặc images
         let imgFiles = [];
         for (const folder of ["image", "images"]) {
           const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
@@ -1200,6 +1269,22 @@
             })));
             if (bestUrl && maxRatio > 1.3) {
               state.resolvedAssets.background = bestUrl;
+            }
+          }
+        }
+
+        // 2. Quét thư mục audio/ để lấy file nhạc local đầu tiên
+        for (const folder of ["audio", "Audio", "music"]) {
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
+          if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+              const audioFile = list.find(f => f.type === "file" && /\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(f.name));
+              if (audioFile) {
+                // Ưu tiên đường dẫn tương đối để phát mượt trên GitHub Pages
+                LOCAL_AUDIO_CONFIG.currentSrc = `${folder}/${encodeURIComponent(audioFile.name)}`;
+                break;
+              }
             }
           }
         }
@@ -1399,7 +1484,7 @@
     }
 
     /* ==========================================================================
-       7. HIỆU ỨNG ÂM THANH NGẮN (SFX ONLY - KHÔNG NHẠC NỀN)
+       7. ÂM THANH SFX & TRÌNH PHÁT NHẠC LOCAL AUDIO
        ========================================================================== */
     function getAudioContext() {
       if (!state.audioCtx) {
@@ -1449,6 +1534,85 @@
       playTone(330, 0.22, "sawtooth", 0.12, 0);
       playTone(247, 0.32, "sawtooth", 0.12, 0.18);
     }
+
+    /* --- Quản lý phát nhạc local từ thư mục audio/ --- */
+    const localMusic = {
+      ready: false,
+
+      init() {
+        try {
+          const savedVol = localStorage.getItem("xmas6h_local_vol");
+          const savedUrl = localStorage.getItem("xmas6h_local_url");
+          if (savedVol !== null) {
+            LOCAL_AUDIO_CONFIG.volume = parseFloat(savedVol);
+          }
+          if (savedUrl && savedUrl.trim() !== "") {
+            LOCAL_AUDIO_CONFIG.currentSrc = savedUrl.trim();
+          }
+        } catch (e) {}
+
+        bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
+        musicVolumeSlider.value = Math.round(LOCAL_AUDIO_CONFIG.volume * 100);
+        musicVolLabel.textContent = `${Math.round(LOCAL_AUDIO_CONFIG.volume * 100)}%`;
+
+        this.loadSource(LOCAL_AUDIO_CONFIG.currentSrc);
+      },
+
+      loadSource(src) {
+        LOCAL_AUDIO_CONFIG.currentSrc = src;
+        audioUrlInput.value = src;
+        bgMusic.src = src;
+        bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
+        bgMusic.load();
+        this.ready = true;
+      },
+
+      play() {
+        if (!state.musicEnabled) return;
+        if (!bgMusic.src) {
+          this.loadSource(LOCAL_AUDIO_CONFIG.currentSrc || LOCAL_AUDIO_CONFIG.defaultFile);
+        }
+        bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
+        const p = bgMusic.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            // Trình duyệt chưa cho autoplay -> sẽ phát ngay khi người dùng bấm nút
+          });
+        }
+      },
+
+      pause() {
+        bgMusic.pause();
+      },
+
+      setVolume(val) {
+        LOCAL_AUDIO_CONFIG.volume = Math.max(0, Math.min(1, val));
+        bgMusic.volume = LOCAL_AUDIO_CONFIG.volume;
+        musicVolumeSlider.value = Math.round(LOCAL_AUDIO_CONFIG.volume * 100);
+        musicVolLabel.textContent = `${Math.round(LOCAL_AUDIO_CONFIG.volume * 100)}%`;
+        try { localStorage.setItem("xmas6h_local_vol", String(LOCAL_AUDIO_CONFIG.volume)); } catch (e) {}
+      },
+
+      setSource(url) {
+        const cleanUrl = url.trim();
+        if (!cleanUrl) return;
+        try { localStorage.setItem("xmas6h_local_url", cleanUrl); } catch (e) {}
+        this.loadSource(cleanUrl);
+        if (state.musicEnabled) this.play();
+      }
+    };
+
+    // Xử lý khi file nhạc local không tìm thấy
+    bgMusic.addEventListener("error", () => {
+      // Thử lần lượt các tên phổ biến trong thư mục audio/ nếu chưa khớp
+      const fallbacks = ["audio/ncs.mp3", "audio/nhac.mp3", "audio/music.mp3", "audio/noel.mp3", "audio/song.mp3"];
+      const current = LOCAL_AUDIO_CONFIG.currentSrc;
+      const nextIdx = fallbacks.indexOf(current) + 1;
+      if (nextIdx > 0 && nextIdx < fallbacks.length) {
+        localMusic.loadSource(fallbacks[nextIdx]);
+        if (state.musicEnabled) localMusic.play();
+      }
+    });
 
     /* ==========================================================================
        8. TUYẾT RƠI & PHÁO GIẤY
@@ -1711,6 +1875,7 @@
       if (state.isDrawing) return;
 
       getAudioContext();
+      localMusic.play(); // Bắt đầu phát file nhạc local trong thư mục audio/
 
       if (state.remainingIndices.length === 0) {
         initGameState(true);
@@ -1982,18 +2147,47 @@
     btnCloseScoreBottom.addEventListener("click", () => { playClickSound(); scoreModal.classList.remove("show"); });
 
     /* ==========================================================================
-       15. CÀI ĐẶT ÂM THANH SFX
+       15. CÀI ĐẶT ÂM THANH LOCAL AUDIO & SFX
        ========================================================================== */
     function syncSoundUI() {
       soundToggle.classList.toggle("on", state.soundEnabled);
       soundToggle.setAttribute("aria-checked", String(state.soundEnabled));
-      btnSound.textContent = `CÀI ĐẶT ÂM THANH: ${state.soundEnabled ? "BẬT" : "TẮT"}`;
+
+      musicToggle.classList.toggle("on", state.musicEnabled);
+      musicToggle.setAttribute("aria-checked", String(state.musicEnabled));
+
+      btnSound.textContent = `CÀI ĐẶT ÂM THANH: ${state.musicEnabled ? "NHẠC BẬT" : "NHẠC TẮT"}`;
     }
 
     soundToggle.addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
       syncSoundUI();
       if (state.soundEnabled) playClickSound();
+    });
+
+    musicToggle.addEventListener("click", () => {
+      state.musicEnabled = !state.musicEnabled;
+      syncSoundUI();
+      if (state.musicEnabled) {
+        localMusic.play();
+      } else {
+        localMusic.pause();
+      }
+    });
+
+    musicVolumeSlider.addEventListener("input", (e) => {
+      localMusic.setVolume(parseInt(e.target.value, 10) / 100);
+    });
+
+    btnApplyAudio.addEventListener("click", () => {
+      playClickSound();
+      const url = audioUrlInput.value.trim();
+      if (!url) {
+        showToast("Vui lòng nhập đường dẫn file trong thư mục audio/");
+        return;
+      }
+      localMusic.setSource(url);
+      showToast("Đã đổi file nhạc local!");
     });
 
     btnSound.addEventListener("click", () => {
@@ -2019,6 +2213,7 @@
 
       await initAssets();
       loadSnowflakeImg();
+      localMusic.init();
       syncSoundUI();
     });
   </script>
